@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from './Faq.astro';
+import RoleLinks from './RoleLinks.astro';
 import ToolCta from './ToolCta.astro';
 import Disclaimer from './Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -15,6 +16,16 @@ const page = pageByPath(path)!;
 <Base title={page.title} description={page.description} path={page.path} jsonLd={[articleJsonLd(page), faqJsonLd(dataset.faqs)]}>
   <h1>How to answer “{dataset.question}”</h1>
   {dataset.intro.map((p) => <p class="lede">{p}</p>)}
+
+  {dataset.quickAnswer && (
+    <section class="card">
+      <h2>The short answer</h2>
+      <p>{dataset.quickAnswer.summary}</p>
+      <ol>
+        {dataset.quickAnswer.beats.map((b) => <li>{b}</li>)}
+      </ol>
+    </section>
+  )}
 
   <h2>The framework</h2>
   {dataset.framework.map((s, i) => (
@@ -53,6 +64,11 @@ const page = pageByPath(path)!;
       ))}
     </p>
   )}
+
+  <RoleLinks
+    heading="See the other questions for your role"
+    intro="Pair this answer with the role-specific questions and frameworks for your field:"
+  />
 
   <ToolCta />
   <Faq faqs={dataset.faqs} />

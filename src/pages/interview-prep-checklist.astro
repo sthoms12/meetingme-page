@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import RoleLinks from '../components/RoleLinks.astro';
 import ToolCta from '../components/ToolCta.astro';
 import Faq from '../components/Faq.astro';
 import Disclaimer from '../components/Disclaimer.astro';
@@ -32,6 +33,7 @@ const printFaqs = prepareGuide.faqs.slice(0, 3);
     <a href="/what-to-bring-to-an-interview/">what to bring to an interview</a> page — documents, role-specific
     extras, and the things to leave at home.
   </p>
+  <RoleLinks />
   <ToolCta />
   <Faq faqs={printFaqs} />
   <Disclaimer />

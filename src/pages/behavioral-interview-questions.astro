@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import QuestionList from '../components/QuestionList.astro';
+import RoleLinks from '../components/RoleLinks.astro';
 import ToolCta from '../components/ToolCta.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -20,6 +21,7 @@ const page = pageByPath('/behavioral-interview-questions/')!;
     picking the right one.
   </p>
   <QuestionList questions={behavioralQuestions} />
+  <RoleLinks />
   <ToolCta heading="Build your STAR story bank" />
   <Faq faqs={generalFaqs.behavioral} />
   <Disclaimer />

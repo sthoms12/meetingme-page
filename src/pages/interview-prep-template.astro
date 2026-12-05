@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import RoleLinks from '../components/RoleLinks.astro';
 import ToolCta from '../components/ToolCta.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -34,6 +35,15 @@ const templateBody = INTERVIEW_PREP_TEMPLATE_BODY;
     Prefer a guided version? The <a href="/templates/interview-preparation-template/">original B4WeMeet
     interview preparation template</a> is still available in the templates library.
   </p>
+  <p>
+    Before you walk in: pack with <a href="/what-to-bring-to-an-interview/">what to bring to an interview</a>,
+    draft your opener with <a href="/elevator-pitch-examples/">elevator pitch examples</a>, and prepare for
+    <a href="/where-do-you-see-yourself-in-5-years/">“Where do you see yourself in 5 years?”</a>.
+  </p>
+  <RoleLinks
+    heading="Role-specific questions to fill in this template"
+    intro="Pick your field below to pull the likely questions and questions to ask into your prep sheet:"
+  />
   <ToolCta heading="Fill this in with the Prep Pack builder" />
   <Disclaimer />
 </Base>
