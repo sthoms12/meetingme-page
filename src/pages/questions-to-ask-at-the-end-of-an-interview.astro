@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import AskList from '../components/AskList.astro';
+import RoleLinks from '../components/RoleLinks.astro';
 import ToolCta from '../components/ToolCta.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -28,6 +29,10 @@ const page = pageByPath('/questions-to-ask-at-the-end-of-an-interview/')!;
     interview</a>. If there is a next round, your closing questions should get sharper, not repeat — see the
     <a href="/second-interview-questions/">second interview questions</a> page for what round two actually tests.
   </p>
+  <RoleLinks
+    heading="Role-specific closing questions"
+    intro="See the role guides below for field-specific questions to ask before you accept an offer:"
+  />
   <ToolCta heading="Save your closing questions in a prep pack" />
   <Faq faqs={generalFaqs.questionsToAsk} />
   <Disclaimer />

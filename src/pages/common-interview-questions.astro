@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import QuestionList from '../components/QuestionList.astro';
+import RoleLinks from '../components/RoleLinks.astro';
 import ToolCta from '../components/ToolCta.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -27,6 +28,7 @@ const page = pageByPath('/common-interview-questions/')!;
     <a href="/where-do-you-see-yourself-in-5-years/">how to answer “Where do you see yourself in 5 years?”</a> —
     the retention check hiding inside a friendly question.
   </p>
+  <RoleLinks />
   <ToolCta />
   <Faq faqs={generalFaqs.common} />
   <Disclaimer />

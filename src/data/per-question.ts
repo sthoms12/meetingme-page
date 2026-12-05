@@ -105,6 +105,15 @@ export const fiveYears: PerQuestionGuide = {
     "The interviewer is running a retention calculation. Hiring and training a replacement is expensive, so behind this question sits a practical one: if we invest in this person, will they still be here and growing in a few years, or is this job a layover on the way to somewhere else? Your answer is being scored less on ambition than on whether your ambition and this job point in the same direction.",
     "That is why the answer needs ambition this job can actually feed. A five-year goal the role cannot support — a different field, a function the company does not have, a business of your own — tells the interviewer to hire someone else. But the opposite failure is just as common: an answer so vague it sounds like you have never thought about staying at all. The target is a direction that grows out of the work in front of you, described specifically enough to sound planned and loosely enough to sound human.",
   ],
+  quickAnswer: {
+    summary:
+      "A strong answer to “Where do you see yourself in 5 years?” takes 45 to 75 seconds and connects year-one mastery in this role to deeper scope or leadership along a path this company actually offers.",
+    beats: [
+      "Year 1 — master the core job, tools, and standards without needing close supervision.",
+      "Years 3 to 5 — grow along the role's natural axis (senior specialist, harder cases, or leading and mentoring newer teammates).",
+      "Company anchor — tie that direction to a real track, team, or craft element this employer visibly has.",
+    ],
+  },
   framework: [
     {
       step: "Grow along the role's own axis",
@@ -144,6 +153,22 @@ export const fiveYears: PerQuestionGuide = {
       context: "Career changer — the answer must reassure on permanence",
       text: "I expect the interviewer behind this question is wondering whether my change is permanent, so I will answer that directly: this is the destination, not a stop. I spent eight years in hospitality and the last two deliberately retraining — evenings, a certification, and a lot of lost weekends — to move into this work. In five years I see myself established here: fully qualified, known for the compliance side of the role, which is the part I find most interesting, and probably the person who trains new starters on it. I am not keeping a door open back to my old industry. I closed it on purpose, and five years from now I expect to be deeper into this field, not halfway out of it.",
     },
+    {
+      context: "Registered nurse — clinical depth and precepting",
+      text: "In five years I want to be one of the steady, experienced nurses on this unit — specialty-certified, comfortable taking the higher-acuity assignments, and precepting new grads who are starting where I started. Year one for me is learning this unit's protocols, building trust with the team, and getting my workflow solid. From there I would like to earn my specialty certification and eventually help with charge shifts or unit quality projects. Bedside care is what brought me into nursing, so my five-year picture stays close to patients while taking on more responsibility for the floor.",
+    },
+    {
+      context: "Teacher — instructional craft and grade-level leadership",
+      text: "Five years from now I still want to be in the classroom — teaching is the part of education I actually love — while taking on more leadership within the grade-level team. My first year here is about learning your curriculum, building strong family communication, and getting to know the school community. Over the next few years I would like to mentor new teachers, help refine our intervention blocks, and be a resource for colleagues on literacy instruction. Growing as a stronger teacher at the same school is much more appealing to me than jumping into administration.",
+    },
+    {
+      context: "Software engineer — senior technical ownership",
+      text: "In five years I want to be the engineer teams bring in early when a system needs to scale or an architecture decision is hard to reverse. In year one that means learning this codebase deeply, shipping reliably, and understanding the production failure modes the team already deals with. Over time I want to own larger cross-team technical projects and mentor mid-level engineers through design reviews. I noticed your engineering ladder has a clear staff-level IC track, which is exactly why this role stood out to me.",
+    },
+    {
+      context: "Customer service specialist — escalation lead, QA, or training",
+      text: "In five years I see myself still close to customers, but with broader impact on how the team handles tough cases — either as a senior escalation specialist, a QA lead, or someone training new hires. Right now my priority is mastering your product, hitting quality targets consistently, and learning the top reasons customers reach out. Once I know the queue inside out, I would love to help document fixes and coach newer reps so the whole team resolves issues faster.",
+    },
   ],
   variations: [
     {
@@ -172,6 +197,14 @@ export const fiveYears: PerQuestionGuide = {
     "Joking that five years is forever, or mentioning retirement — humor about the horizon still answers the retention question badly.",
   ],
   faqs: [
+    {
+      q: "What is the best short answer to 'Where do you see yourself in 5 years?'",
+      a: "Give a three-sentence arc: master the core work in year one, take on harder problems or mentor newer teammates by years three to five, and anchor that growth to something this company actually offers. Keeping it concrete and tied to the role answers the interviewer's retention question in under a minute.",
+    },
+    {
+      q: "How do you answer 'Where do you see yourself in 5 years?' for an entry-level job?",
+      a: "Focus on becoming a reliable, independent practitioner rather than chasing a fast promotion. Name the core skills and standards you want to master in year one, the independent ownership you want by year three, and the chance to help newer hires by year five — showing commitment to the field without sounding unrealistic.",
+    },
     {
       q: "What if you honestly don't know where you'll be in five years?",
       a: "Direction beats destination. You do not need a title or a precise endpoint; you need a credible vector: deeper in this work, broader in scope, more trusted with hard problems. “I don't have a five-year title picked out, but I know I want to be doing this work at a higher level — the complex cases, not the routine ones” is an honest, complete answer. Nobody's five-year plan survives contact with reality, and interviewers know it; what they are checking is orientation, not prophecy.",
