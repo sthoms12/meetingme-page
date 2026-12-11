@@ -1,19 +1,26 @@
 // B4WeMeet thin worker (spec §6, post-pivot).
 //
 // Responsibilities, in order:
-//  1. Retired routes from the hosted-profile era (/api/*, /create, /manage,
+//  1. /_a/* analytics proxy. Uses the ANALYTICS service binding when it is
+//     present, otherwise the ANALYTICS_ORIGIN runtime variable, otherwise
+//     503. No analytics hostname is hardcoded.
+//  2. Retired routes from the hosted-profile era (/api/*, /create, /manage,
 //     and any single- or two-segment path that is not a real page or asset)
 //     return 410 Gone — the Durable Object system is detached and gone.
-//  2. Markdown negotiation: pages in MARKDOWN_PAGE_PATHS serve their
+//  3. Markdown negotiation: pages in MARKDOWN_PAGE_PATHS serve their
 //     build-time .md mirror on Accept: text/markdown, and at the mirror
 //     path directly, with agent-discovery Link headers on HTML responses.
-//  3. Everything else is served from the static Astro build (ASSETS).
-//  4. Security headers on every response.
+//  4. Everything else is served from the static Astro build (ASSETS).
+//  5. Security headers on every response except the analytics proxy.
 
 import { MARKDOWN_PAGE_PATHS, mirrorPathFor } from './markdown';
 
 interface Env {
   ASSETS: Fetcher;
+  /** Service binding to the analytics worker. Declared in wrangler.jsonc. */
+  ANALYTICS?: Fetcher;
+  /** Optional runtime origin. Not set in the repo; never a hardcoded host. */
+  ANALYTICS_ORIGIN?: string;
 }
 
 const securityHeaders = (request: Request) => {
@@ -25,8 +32,8 @@ const securityHeaders = (request: Request) => {
       "base-uri 'self'",
       "object-src 'none'",
       `frame-ancestors ${frameAncestors}`,
-      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://glass-portfolio.sthoms105.workers.dev",
-      "connect-src 'self' https://cloudflareinsights.com https://glass-portfolio.sthoms105.workers.dev",
+      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+      "connect-src 'self' https://cloudflareinsights.com",
       "img-src 'self' data: https:",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
@@ -102,10 +109,75 @@ const isAssetPath = (pathname: string) =>
   pathname.startsWith('/_astro/') ||
   /\.(?:css|js|mjs|map|svg|png|jpg|jpeg|gif|webp|ico|txt|xml|json|webmanifest|woff2?|ttf|otf|md)$/i.test(pathname);
 
+// Collector script paths. /replay.js and /r are what the script uses when
+// replay is enabled; the page tag does not turn replay on today.
+const ANALYTICS_GET_PATHS = new Set(['/s.js', '/replay.js']);
+const ANALYTICS_POST_PATHS = new Set(['/e', '/f', '/r']);
+
+const analyticsRequest = (target: string, request: Request) => {
+  const headers = new Headers(request.headers);
+  headers.delete('host');
+  const clientIp = request.headers.get('cf-connecting-ip');
+  if (clientIp && !headers.has('x-forwarded-for')) {
+    headers.set('x-forwarded-for', clientIp);
+  }
+  const method = request.method.toUpperCase();
+  const init: RequestInit & { duplex?: 'half' } = {
+    method,
+    headers,
+    redirect: 'manual',
+  };
+  if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
+    init.body = request.body;
+    init.duplex = 'half';
+  }
+  return new Request(target, init);
+};
+
+const proxyAnalytics = async (request: Request, env: Env, url: URL): Promise<Response> => {
+  const upstreamPath = url.pathname.slice('/_a'.length) || '/';
+  const method = request.method.toUpperCase();
+  const allowed =
+    ((method === 'GET' || method === 'HEAD') && ANALYTICS_GET_PATHS.has(upstreamPath)) ||
+    ((method === 'POST' || method === 'OPTIONS') && ANALYTICS_POST_PATHS.has(upstreamPath));
+  if (!allowed) return new Response('Not found', { status: 404 });
+
+  let upstreamResponse: Response;
+  if (env.ANALYTICS) {
+    const upstreamUrl = new URL(`${upstreamPath}${url.search}`, 'https://analytics.internal');
+    upstreamResponse = await env.ANALYTICS.fetch(analyticsRequest(upstreamUrl.toString(), request));
+  } else if (env.ANALYTICS_ORIGIN) {
+    const origin = env.ANALYTICS_ORIGIN.replace(/\/+$/, '');
+    const upstreamUrl = new URL(`${upstreamPath}${url.search}`, `${origin}/`);
+    upstreamResponse = await fetch(analyticsRequest(upstreamUrl.toString(), request));
+  } else {
+    return new Response('Analytics proxy unavailable', {
+      status: 503,
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+        'cache-control': 'no-store',
+      },
+    });
+  }
+
+  const headers = new Headers(upstreamResponse.headers);
+  headers.delete('access-control-allow-origin');
+  headers.delete('set-cookie');
+  return new Response(upstreamResponse.body, {
+    status: upstreamResponse.status,
+    statusText: upstreamResponse.statusText,
+    headers,
+  });
+};
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
+
+    if (pathname === '/_a' || pathname.startsWith('/_a/')) {
+      return proxyAnalytics(request, env, url);
+    }
 
     // 1. Retired API surface and app routes from the profile era.
     if (pathname === '/api' || pathname.startsWith('/api/')) {

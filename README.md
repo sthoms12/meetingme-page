@@ -24,7 +24,8 @@ device. There are no accounts, no uploads and no hosted user pages.
   short prompt), Markdown/print/ICS exports, JSON backup with
   validate-before-replace import, PWA service worker + manifest.
 - **Thin Worker** (`worker/index.ts`) — serves `dist/` via the ASSETS
-  binding, adds security headers, negotiates Markdown mirrors
+  binding, proxies `/_a/*` to the `ANALYTICS` service binding, adds
+  security headers, negotiates Markdown mirrors
   (`Accept: text/markdown` / `.md` paths), and returns 410 for retired
   profile/API routes. No Durable Objects are bound.
 - **Markdown mirrors + llms.txt** — generated at build time
@@ -32,8 +33,8 @@ device. There are no accounts, no uploads and no hosted user pages.
   (`src/lib/pages.ts`). The Worker's route list (`worker/markdown.ts`),
   the registry, the generator output and `llms.txt` are pinned in sync by
   `tests/markdown-sync.test.ts`.
-- **Analytics** — Dataflare (cookieless, self-hosted) pageview tag only;
-  it has no access to tool data.
+- **Analytics** — Dataflare (cookieless, self-hosted) via the same-origin
+  `/_a/s.js` tag (project `b4wemeet`). It has no access to tool data.
 
 ## Develop
 

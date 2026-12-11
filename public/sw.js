@@ -1,6 +1,6 @@
 // B4WeMeet service worker. Bump CACHE on every release — never ship two
 // releases under one cache name (portfolio lesson, SolveStack v11).
-const CACHE = 'b4wemeet-v2';
+const CACHE = 'b4wemeet-v3';
 const PRECACHE = [
   '/',
   '/interview-prep/',
@@ -28,7 +28,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  // /_a/* is the same-origin analytics proxy. Leave it out of the
+  // cache-first strategy so the collector is not pinned to a site release.
+  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/_a/')) return;
   event.respondWith(
     caches.match(request).then((cached) => {
       const network = fetch(request)

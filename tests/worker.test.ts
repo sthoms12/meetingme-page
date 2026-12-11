@@ -49,7 +49,12 @@ describe('live routes', () => {
   test('a known page serves its asset with security headers', async () => {
     const res = await get('/common-interview-questions/');
     expect(res.status).toBe(200);
-    expect(res.headers.get('Content-Security-Policy')).toContain("default-src 'self'");
+    const csp = res.headers.get('Content-Security-Policy') || '';
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com");
+    expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com");
+    expect(csp).not.toContain('workers' + '.dev');
+    expect(csp).not.toContain('glass-' + 'portfolio');
     expect(res.headers.get('Strict-Transport-Security')).toContain('max-age=31536000');
     expect(res.headers.get('Link')).toContain('rel="alternate"; type="text/markdown"');
   });
@@ -75,5 +80,100 @@ describe('live routes', () => {
 
   test('a deep unknown path is a plain 404, not a 410', async () => {
     expect((await get('/some/deep/unknown/path')).status).toBe(404);
+  });
+});
+
+describe('analytics proxy', () => {
+  const calls: { url: string; method: string; body: string; forwardedFor: string | null }[] = [];
+  const analytics = {
+    fetch: async (input: RequestInfo | URL) => {
+      const request = input instanceof Request ? input : new Request(input);
+      calls.push({
+        url: request.url,
+        method: request.method,
+        body: await request.text(),
+        forwardedFor: request.headers.get('x-forwarded-for'),
+      });
+      return new Response('collector', {
+        status: 200,
+        headers: {
+          'content-type': 'text/javascript',
+          'set-cookie': 'a=b',
+          'access-control-allow-origin': '*',
+        },
+      });
+    },
+  } as unknown as Fetcher;
+
+  const bound = { ...env, ANALYTICS: analytics };
+
+  test('GET /_a/s.js is forwarded to the binding and stripped of cookies', async () => {
+    calls.length = 0;
+    const res = await worker.fetch(
+      new Request('https://b4wemeet.app/_a/s.js?v=1', { headers: { 'cf-connecting-ip': '203.0.113.5' } }),
+      bound,
+    );
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe('collector');
+    expect(res.headers.get('set-cookie')).toBeNull();
+    expect(res.headers.get('access-control-allow-origin')).toBeNull();
+    expect(res.headers.get('content-type')).toContain('text/javascript');
+    expect(res.headers.get('Content-Security-Policy')).toBeNull();
+    expect(calls).toEqual([
+      {
+        url: 'https://analytics.internal/s.js?v=1',
+        method: 'GET',
+        body: '',
+        forwardedFor: '203.0.113.5',
+      },
+    ]);
+  });
+
+  test('replay and ingest paths are forwarded, unknown paths are not', async () => {
+    calls.length = 0;
+    expect((await worker.fetch(new Request('https://b4wemeet.app/_a/replay.js'), bound)).status).toBe(200);
+    const post = await worker.fetch(
+      new Request('https://b4wemeet.app/_a/e', { method: 'POST', body: '{"project":"b4wemeet"}' }),
+      bound,
+    );
+    expect(post.status).toBe(200);
+    expect((await worker.fetch(new Request('https://b4wemeet.app/_a/f', { method: 'POST', body: '{}' }), bound)).status).toBe(200);
+    expect((await worker.fetch(new Request('https://b4wemeet.app/_a/r', { method: 'POST', body: '{}' }), bound)).status).toBe(200);
+    expect((await worker.fetch(new Request('https://b4wemeet.app/_a/other'), bound)).status).toBe(404);
+    expect((await worker.fetch(new Request('https://b4wemeet.app/_a'), bound)).status).toBe(404);
+    expect(calls.map((call) => `${call.method} ${new URL(call.url).pathname}`)).toEqual([
+      'GET /replay.js',
+      'POST /e',
+      'POST /f',
+      'POST /r',
+    ]);
+    expect(calls[1].body).toBe('{"project":"b4wemeet"}');
+  });
+
+  test('missing binding and origin returns 503', async () => {
+    const res = await get('/_a/s.js');
+    expect(res.status).toBe(503);
+    expect(await res.text()).toBe('Analytics proxy unavailable');
+    expect(res.headers.get('cache-control')).toBe('no-store');
+  });
+
+  test('ANALYTICS_ORIGIN is used only when the binding is absent', async () => {
+    const original = globalThis.fetch;
+    let seen = '';
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      seen = input instanceof Request ? input.url : input instanceof URL ? input.href : String(input);
+      return new Response('from-origin', { status: 200 });
+    }) as typeof fetch;
+    try {
+      const res = await worker.fetch(new Request('https://b4wemeet.app/_a/s.js'), {
+        ...env,
+        ANALYTICS_ORIGIN: 'https://analytics.example/ignored/',
+      });
+      expect(res.status).toBe(200);
+      expect(await res.text()).toBe('from-origin');
+      expect(seen).toBe('https://analytics.example/s.js');
+    } finally {
+      globalThis.fetch = original;
+    }
   });
 });
