@@ -84,7 +84,7 @@ describe('live routes', () => {
 });
 
 describe('analytics proxy', () => {
-  const calls: { url: string; method: string; body: string; forwardedFor: string | null }[] = [];
+  const calls: { url: string; method: string; body: string; forwardedFor: string | null; cookie: string | null }[] = [];
   const analytics = {
     fetch: async (input: RequestInfo | URL) => {
       const request = input instanceof Request ? input : new Request(input);
@@ -93,6 +93,7 @@ describe('analytics proxy', () => {
         method: request.method,
         body: await request.text(),
         forwardedFor: request.headers.get('x-forwarded-for'),
+        cookie: request.headers.get('cookie'),
       });
       return new Response('collector', {
         status: 200,
@@ -110,7 +111,9 @@ describe('analytics proxy', () => {
   test('GET /_a/s.js is forwarded to the binding and stripped of cookies', async () => {
     calls.length = 0;
     const res = await worker.fetch(
-      new Request('https://b4wemeet.app/_a/s.js?v=1', { headers: { 'cf-connecting-ip': '203.0.113.5' } }),
+      new Request('https://b4wemeet.app/_a/s.js?v=1', {
+        headers: { 'cf-connecting-ip': '203.0.113.5', cookie: 'session=secret' },
+      }),
       bound,
     );
     expect(res.status).toBe(200);
@@ -125,6 +128,7 @@ describe('analytics proxy', () => {
         method: 'GET',
         body: '',
         forwardedFor: '203.0.113.5',
+        cookie: null,
       },
     ]);
   });

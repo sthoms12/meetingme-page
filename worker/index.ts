@@ -117,6 +117,9 @@ const ANALYTICS_POST_PATHS = new Set(['/e', '/f', '/r']);
 const analyticsRequest = (target: string, request: Request) => {
   const headers = new Headers(request.headers);
   headers.delete('host');
+  // Same-origin requests can carry site cookies. The collector used to be
+  // cross-origin, so it never received them. Do not forward them.
+  headers.delete('cookie');
   const clientIp = request.headers.get('cf-connecting-ip');
   if (clientIp && !headers.has('x-forwarded-for')) {
     headers.set('x-forwarded-for', clientIp);
