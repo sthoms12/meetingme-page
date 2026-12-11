@@ -33,8 +33,11 @@ describe('built pages', () => {
   test('landing has the required headline, Dataflare tag and manifest link', () => {
     const html = read('index.html');
     expect(html).toContain('Interview prep that never leaves your device');
-    expect(html).toContain('glass-portfolio.sthoms105.workers.dev/s.js');
+    expect(html).toContain('src="/_a/s.js"');
     expect(html).toContain('data-project="b4wemeet"');
+    expect(html).toContain('data-persistence="cookieless"');
+    expect(html).not.toContain('workers' + '.dev');
+    expect(html).not.toContain('glass-' + 'portfolio');
     expect(html).toContain('rel="manifest"');
     expect(html).toContain('rel="canonical"');
     expect(html).toContain('property="og:image" content="https://b4wemeet.app/og-b4wemeet.png"');
@@ -56,6 +59,7 @@ describe('built pages', () => {
     }
     const sw = read('sw.js');
     expect(sw).toMatch(/const CACHE = 'b4wemeet-v\d+';/);
+    expect(sw).toContain("pathname.startsWith('/_a/')");
     const manifest = JSON.parse(read('manifest.webmanifest')) as { icons: { src: string }[] };
     expect(manifest.icons.map((i) => i.src)).toContain('/icon-maskable-512.png');
   });
