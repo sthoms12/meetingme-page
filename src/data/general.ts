@@ -546,10 +546,15 @@ export const tellMeAboutYourself: {
 };
 
 export const elevatorPitch: {
+  template: string;
   formula: { step: string; detail: string }[];
   examples: { context: string; text: string }[];
+  lengths: { duration: string; when: string; example: string }[];
+  pitfalls: string[];
   faqs: FaqEntry[];
 } = {
+  template:
+    "I am a [role/field] with [years or setting] focused on [specialty]. Most recently I [one concrete result or credential]. Right now I am looking for [target role, team, or next step].",
   formula: [
     {
       step: "Who you are — role and level in one line",
@@ -578,7 +583,27 @@ export const elevatorPitch: {
       text: "I spent six years teaching middle school, and this year I completed a certification in instructional design. I now build onboarding training for small companies — basically applying classroom craft to workplace learning. I am looking to connect with operations managers whose new hires take too long to get up to speed.",
     },
     {
-      context: "Interview opener — healthcare professional",
+      context: "Interview opener — registered nurse (RN)",
+      text: "I am a registered nurse with four years on a busy medical-surgical floor, mostly handling high-acuity discharges and post-op care. Last year I became one of our unit's preceptors for new grads and helped standardize our bedside handoff checklist. I am looking to move into a telemetry or step-down unit where I can build on that acute-care experience.",
+    },
+    {
+      context: "Interview opener — teacher",
+      text: "I am a fourth-grade teacher with five years in Title I classrooms, focused on literacy intervention and structured classroom routines. Over the last two years my reading-group model moved more than three-quarters of my below-grade students up at least one reading level. I am looking for a school with strong grade-level collaboration where I can keep refining that work.",
+    },
+    {
+      context: "Interview opener — project manager",
+      text: "I am a project manager with six years leading cross-functional software and operations rollouts. My specialty is rescuing schedules that have drifted — last year I brought a delayed ERP migration back on track across four departments without cutting core scope. I am looking for a senior PM role where stakeholders want clear risk tracking early.",
+    },
+    {
+      context: "Interview opener — customer service lead",
+      text: "I have worked in customer support for five years, the last two as a shift lead handling escalations for a twenty-person queue. I am best at calming frustrated accounts and turning repeat tickets into self-service fixes — the macro library I built cut our average handle time by about twenty percent. I am looking for a support lead role with more coaching and QA ownership.",
+    },
+    {
+      context: "Interview opener — people manager",
+      text: "I am an engineering manager who has led product teams of six to twelve people through growth and reorgs. My focus is predictable delivery without burnout — at my last company I cut missed sprint commitments in half while retaining every engineer on the team for two years. I am looking for a team that needs steady operational structure as it scales.",
+    },
+    {
+      context: "Interview opener — healthcare professional (medical assistant)",
       text: "I am a medical assistant with five years in outpatient clinics, mostly in family practice. I specialize in keeping a provider's schedule running on time — rooming, intake, and follow-up calls — and I was the trainer for our clinic's new scheduling system. I am looking for a clinic role with more patient education work.",
     },
     {
@@ -586,12 +611,16 @@ export const elevatorPitch: {
       text: "I am a backend developer focused on payment systems. For the last three years I have worked on transaction processing for a retail platform, mostly reliability work — retries, reconciliation, the unglamorous parts that keep money moving correctly. I am interested in teams where that kind of correctness really matters.",
     },
     {
-      context: "Freelancer — introducing services",
-      text: "I help small professional firms keep their books clean without hiring in-house. I am a bookkeeper with a decade of experience in monthly closes, payroll support, and cleaning up records that have fallen behind — most of my clients arrive with a backlog and stay for the monthly routine.",
+      context: "Recent graduate — alumni event or entry-level interview",
+      text: "I graduated in May with a degree in data analytics, and I spent my final year interning with the city's transportation department, building dashboards on ridership patterns. I am looking for an entry-level analyst role where I can keep working with operational data — and I am curious what kinds of problems your team uses data for.",
     },
     {
-      context: "Recent graduate — alumni event",
-      text: "I graduated in May with a degree in data analytics, and I spent my final year interning with the city's transportation department, building dashboards on ridership patterns. I am looking for an entry-level analyst role where I can keep working with operational data — and I am curious what kinds of problems your team uses data for.",
+      context: "Returning professional — after a career break",
+      text: "I am an accounting specialist with seven years in accounts payable and month-end close for mid-size distributors. After taking two years away for family caregiving, I completed a refresher certification in cloud accounting and handled bookkeeping for a local nonprofit. I am ready to return full-time to a structured finance team where accuracy matters.",
+    },
+    {
+      context: "Freelancer — introducing services",
+      text: "I help small professional firms keep their books clean without hiring in-house. I am a bookkeeper with a decade of experience in monthly closes, payroll support, and cleaning up records that have fallen behind — most of my clients arrive with a backlog and stay for the monthly routine.",
     },
     {
       context: "Internal meeting — new team member",
@@ -602,10 +631,43 @@ export const elevatorPitch: {
       text: "I work with manufacturers on safety documentation — audits, training records, and the paperwork that has to be right when an inspector arrives. After twelve years in plant operations, I now consult for smaller sites that cannot justify a full-time safety manager. Most of my engagements start with a gap assessment.",
     },
   ],
+  lengths: [
+    {
+      duration: "15 seconds (hallway or mixer intro)",
+      when: "Use when someone asks 'What do you do?' in a loud room or brief introduction. Two sentences: identity + specialty.",
+      example: "I am a project manager who specializes in ERP and operations rollouts — mostly stepping in when cross-functional schedules start slipping.",
+    },
+    {
+      duration: "30 seconds (standard elevator pitch)",
+      when: "The default for career fairs, recruiter calls, and networking. All four beats: identity, specialty, one proof point, and direction.",
+      example: "I am a project manager with six years leading cross-functional software and operations rollouts. My specialty is rescuing schedules that have drifted — last year I brought a delayed ERP migration back on track across four departments. I am looking for a senior PM role where teams want clear risk tracking early.",
+    },
+    {
+      duration: "60 seconds (interview opener)",
+      when: "Use when an interviewer opens with 'Tell me about yourself' or 'Walk me through your background.' Add one sentence connecting your proof directly to their role.",
+      example: "I am a project manager with six years leading cross-functional rollouts across operations and IT. Earlier in my career I worked as a business analyst, which is why I tend to catch scope gaps before they hit engineering. Most recently I led a four-department ERP migration that was three months behind when I took it over and finished on the revised launch date. Your posting mentioned stabilizing vendor handoffs across regional sites — that is the exact kind of coordination work I want to own next.",
+    },
+  ],
+  pitfalls: [
+    "Reciting your whole resume from graduation to today instead of picking one specialty and one proof point.",
+    "Using empty adjectives ('passionate', 'hardworking', 'results-driven') where a single concrete example would do the persuading.",
+    "Running past 45 seconds in a networking or job-fair setting — a pitch is an opening line, not a monologue.",
+    "Ending without a direction line, leaving the listener unsure whether you are job hunting, hiring, or just making small talk.",
+    "Memorizing a rigid script word for word so a single interruption or follow-up question throws you off.",
+    "Using internal acronyms or company-specific jargon that an outsider cannot decode.",
+  ],
   faqs: [
     {
       q: "How long should an elevator pitch be?",
       a: "Twenty to forty seconds for a spoken pitch — about 50 to 100 words. It should cover identity, specialty, one proof point, and direction without rushing. If the listener wants more, they will ask, which is the pitch working as intended.",
+    },
+    {
+      q: "What is a good 30-second elevator pitch example for a job interview?",
+      a: "Use the four-part formula tailored to the posting: state your current role and years of experience, name the specialty most relevant to the job, give one measurable result, and connect it to why you are sitting in that interview. Keep it around 65 to 80 words so it lands naturally in 30 seconds.",
+    },
+    {
+      q: "How do I write an elevator pitch with no experience?",
+      a: "Replace job history with the closest proof you have: a capstone project, internship, volunteer coordination, coursework, or a part-time job where you handled real responsibility. Lead with the field you trained for, name the specific skill you practiced, give one concrete example, and state the entry-level role you are targeting.",
     },
     {
       q: "Should I memorize my pitch word for word?",

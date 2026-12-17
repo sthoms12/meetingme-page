@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
+import RoleLinks from '../components/RoleLinks.astro';
 import ToolCta from '../components/ToolCta.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -30,6 +31,11 @@ const page = pageByPath('/tell-me-about-yourself/')!;
       <p>{e.text}</p>
     </div>
   ))}
+  <p>
+    Need a shorter 30-second version for networking or career fairs? See our
+    <a href="/elevator-pitch-examples/">elevator pitch examples</a>.
+  </p>
+  <RoleLinks />
   <ToolCta heading="Draft your pitch in the builder" />
   <Faq faqs={tellMeAboutYourself.faqs} />
   <Disclaimer />

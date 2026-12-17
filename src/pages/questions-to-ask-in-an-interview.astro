@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import AskList from '../components/AskList.astro';
+import RoleLinks from '../components/RoleLinks.astro';
 import ToolCta from '../components/ToolCta.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -30,6 +31,10 @@ const page = pageByPath('/questions-to-ask-in-an-interview/')!;
     <a href="/second-interview-questions/">second interview questions</a> page explains what changes and
     which sharper questions to bring with you.
   </p>
+  <RoleLinks
+    heading="Role-specific questions to ask (and expect)"
+    intro="Each role guide includes the sharp, field-specific questions to ask before accepting an offer:"
+  />
   <ToolCta heading="Save your questions in a prep pack" />
   <Faq faqs={generalFaqs.questionsToAsk} />
   <Disclaimer />

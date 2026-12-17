@@ -3,7 +3,15 @@ import type { BringGuide } from "./types";
 export const whatToBring: BringGuide = {
   intro: [
     "Nobody has ever been hired because of the folder they carried in. That is not what this list is for. What to bring to an interview is a logistics problem: every small friction on the day — a building that needs ID you left in the car, a dead phone in a parking structure — spends attention you were supposed to use on the conversation. The composed candidates are usually just the ones who removed those frictions the night before.",
-    "So bring less than you fear, but make it the right less: one slim folder, a notebook, the basics that keep you comfortable, and a travel plan that does not depend on everything going right. Below is the list in packing order, plus the virtual version, where half of it lives beside your laptop instead of in a bag.",
+    "So bring less than you fear, but make it the right less: one slim folder, a notebook, the basics that keep you comfortable, and a travel plan that does not depend on everything going right. Below is the short version of what to take with you on an interview, followed by the full list in packing order and the virtual version.",
+  ],
+  quickList: [
+    "3 to 6 printed copies of your resume (at least two more than the number of interviewers).",
+    "A separate, printed list of 3 references with names, roles, contact info, and how each knows your work.",
+    "A government-issued photo ID for building security check-in.",
+    "A slim folder or padfolio, a clean notebook, and a working pen.",
+    "Your annotated copy of the job posting plus 5 to 6 prepared questions to ask.",
+    "A screenshot of the address, floor, entry instructions, and host name, plus a water bottle and mints (used before walking in).",
   ],
   categories: [
     {
@@ -126,6 +134,14 @@ export const whatToBring: BringGuide = {
           item: "Sales roles: your numbers summary",
           why: "Percent to quota for the last two or three years, team ranking if you know it, and the territory you carried. Sales hiring is a numbers conversation, and a calm, accurate record beats adjectives — expect every figure to be probed.",
         },
+        {
+          item: "Customer service and retail roles: your availability sheet",
+          why: "Write down your exact shift availability, earliest start date, and any planned time off in the next 90 days. Hourly and shift-based hiring managers often decide schedules on the spot, and a clear sheet prevents guesswork.",
+        },
+        {
+          item: "Managers and team leads: a one-page scope summary",
+          why: "Team sizes you have led, hiring or coaching milestones, and one operational metric you improved. Leadership interviews jump between strategy and day-to-day execution, and having your own dates and headcounts on one sheet keeps your stories consistent.",
+        },
       ],
     },
   ],
@@ -151,12 +167,28 @@ export const whatToBring: BringGuide = {
       a: "The number of interviewers you were told to expect, plus two extra — one for the manager who joins late, one for yourself to reference. That makes three the minimum for a single interview and five or six right for a panel.",
     },
     {
+      q: "What should I take with me on a job interview if they already have my resume?",
+      a: "Still bring printed copies. Hiring managers frequently print nothing, grab an older version from the applicant tracking system, or pull a teammate into the room at the last minute. Handing over a clean copy removes that friction — and you still want a notebook, a pen, your questions list, photo ID, and a reference sheet.",
+    },
+    {
       q: "Should I bring a bag or briefcase, or is a folder enough?",
       a: "A folder is enough for most office interviews, and usually the better choice — hands freer, and a briefcase adds no credibility a padfolio lacks. Bring a plain bag only when you need to carry more: a laptop for a demonstration, a portfolio, medication. Whatever you bring sits by your chair, never on the table.",
     },
     {
       q: "Is it OK to bring notes and refer to them during the interview?",
       a: "Yes — used well, it signals preparation, not weakness. Glancing at your questions list, or checking a date you wrote down, reads as organized. The line is reading prepared answers aloud: eye contact and credibility drop at once. Keep notes to prompts and facts; let answers be spoken, not read.",
+    },
+    {
+      q: "What should I bring to a walk-in, retail, or hourly job interview?",
+      a: "Keep it light: two or three printed resumes, a pen (in case you fill out a paper application or availability form), a photo ID, and your exact weekly shift availability written down. If the role requires a food-handler card, driver's license, or trade certification, bring a copy of that too.",
+    },
+    {
+      q: "What do I need to take to an interview if I do not have a portfolio or work samples?",
+      a: "You do not need a portfolio unless the role expects visual, written, or code samples. For most jobs, a slim folder with printed resumes, a reference list, a notebook, a pen, and your prepared questions is complete. If you want one extra proof point, a one-page summary of a project or accomplishment you can walk through works well.",
+    },
+    {
+      q: "What should I bring to a second or panel interview?",
+      a: "Bring enough resume copies for every panelist plus two spares, notes from your first-round conversation so you build on what you already learned rather than repeating it, and any follow-up materials you promised — such as a 30-60-90 day outline, work sample, or reference sheet.",
     },
     {
       q: "What changes for a working interview or a site tour?",

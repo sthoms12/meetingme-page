@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from './Faq.astro';
+import RoleLinks from './RoleLinks.astro';
 import ToolCta from './ToolCta.astro';
 import Disclaimer from './Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -15,6 +16,15 @@ const page = pageByPath(path)!;
 <Base title={page.title} description={page.description} path={page.path} jsonLd={[articleJsonLd(page), faqJsonLd(dataset.faqs)]}>
   <h1>What to bring to an interview</h1>
   {dataset.intro.map((p) => <p class="lede">{p}</p>)}
+
+  {dataset.quickList && dataset.quickList.length > 0 && (
+    <section class="card">
+      <h2>The short list: what to take with you on an interview</h2>
+      <ul>
+        {dataset.quickList.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+  )}
 
   {dataset.categories.map((cat) => (
     <section>
@@ -46,6 +56,11 @@ const page = pageByPath(path)!;
       ))}
     </p>
   )}
+
+  <RoleLinks
+    heading="Preparing for a specific role?"
+    intro="Once your bag is packed, review the questions and answer guidance for your field:"
+  />
 
   <ToolCta />
   <Faq faqs={dataset.faqs} />

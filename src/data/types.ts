@@ -87,6 +87,8 @@ export interface PerQuestionGuide {
   /** The question as interviewers phrase it. */
   question: string;
   intro: string[];
+  /** Optional answer-first summary rendered above the detailed framework. */
+  quickAnswer?: { summary: string; beats: string[] };
   /** The answer framework: ordered steps with detail. */
   framework: { step: string; detail: string }[];
   /** Worked example answers, framed as illustrations to adapt. */
@@ -105,6 +107,8 @@ export interface BringCategory {
 
 export interface BringGuide {
   intro: string[];
+  /** Optional essentials-at-a-glance list rendered right after the intro. */
+  quickList?: string[];
   categories: BringCategory[];
   /** Things to leave at home, one line each with the why. */
   notToBring: string[];

@@ -1,0 +1,31 @@
+---
+interface Props {
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  heading = 'Interview questions by role',
+  intro = 'Preparing for a specific role? Pair this guide with the questions and answer frameworks for your field:',
+} = Astro.props;
+
+const ROLE_LINKS = [
+  { href: '/nursing-interview-questions/', label: 'Nursing interview questions and answers' },
+  { href: '/questions-to-ask-in-a-nursing-interview/', label: 'Questions to ask in a nursing interview' },
+  { href: '/teacher-interview-questions/', label: 'Teacher interview questions and answers' },
+  { href: '/questions-to-ask-in-a-teacher-interview/', label: 'Questions to ask in a teacher interview' },
+  { href: '/project-manager-interview-questions/', label: 'Project manager interview questions and answers' },
+  { href: '/software-engineer-interview-questions-to-ask/', label: 'Software engineer interview questions' },
+  { href: '/customer-service-interview-questions-to-ask/', label: 'Customer service interview questions' },
+  { href: '/manager-interview-questions-to-ask/', label: 'Manager interview questions' },
+];
+---
+<section class="role-links">
+  <h2>{heading}</h2>
+  <p>{intro}</p>
+  <ul>
+    {ROLE_LINKS.map((role) => (
+      <li><a href={role.href}>{role.label}</a></li>
+    ))}
+  </ul>
+</section>

@@ -108,9 +108,12 @@ ${faqList(g.faqs)}
 }
 
 function perQuestionMirror(page: PageEntry, g: PerQuestionGuide) {
+  const quick = g.quickAnswer
+    ? `\n## The short answer\n\n${g.quickAnswer.summary}\n\n${g.quickAnswer.beats.map((b, i) => `${i + 1}. ${b}`).join('\n')}\n`
+    : '';
   return `${header(page)}
 ${g.intro.join('\n\n')}
-
+${quick}
 ## The framework
 
 ${g.framework.map((s, i) => `### ${i + 1}. ${s.step}\n\n${s.detail}`).join('\n\n')}
@@ -146,9 +149,12 @@ ${faqList(g.faqs)}
 }
 
 function bringMirror(page: PageEntry, g: BringGuide) {
+  const quick = g.quickList?.length
+    ? `\n## The short list: what to take with you on an interview\n\n${g.quickList.map((item) => `- ${item}`).join('\n')}\n`
+    : '';
   return `${header(page)}
 ${g.intro.join('\n\n')}
-
+${quick}
 ${g.categories.map((c) => `## ${c.name}\n\n${c.note ? `${c.note}\n\n` : ''}${c.items.map((i) => `### ${i.item}\n\n${i.why}`).join('\n\n')}`).join('\n\n')}
 
 ## Leave these at home
@@ -253,13 +259,25 @@ ${faqList(tellMeAboutYourself.faqs)}
 `;
     case '/elevator-pitch-examples/':
       return `${header(page)}
-## The formula
+## Quick fill-in elevator pitch template
 
-${elevatorPitch.formula.map((s) => `### ${s.step}\n\n${s.detail}`).join('\n\n')}
+${elevatorPitch.template}
+
+## The four-part formula
+
+${elevatorPitch.formula.map((s, i) => `### ${i + 1}. ${s.step}\n\n${s.detail}`).join('\n\n')}
 
 ## Examples
 
 ${elevatorPitch.examples.map((e) => `### ${e.context}\n\n${e.text}`).join('\n\n')}
+
+## How to adjust the length: 15, 30, and 60 seconds
+
+${elevatorPitch.lengths.map((l) => `### ${l.duration}\n\n${l.when}\n\n${l.example}`).join('\n\n')}
+
+## What weakens an elevator pitch
+
+${elevatorPitch.pitfalls.map((p) => `- ${p}`).join('\n')}
 
 ${faqList(elevatorPitch.faqs)}
 `;

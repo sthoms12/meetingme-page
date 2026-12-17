@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import RoleLinks from '../../components/RoleLinks.astro';
 import ToolCta from '../../components/ToolCta.astro';
 import { TEMPLATE_CONTENT, type TemplateContent } from '../../lib/template-content';
 import { articleJsonLd, faqJsonLd } from '../../lib/jsonld';
@@ -60,9 +61,29 @@ const CAREER_TEMPLATE_IDS = new Set([
     {template.howTo.map((step) => <li>{step}</li>)}
   </ol>
   <p>{template.ctaText}</p>
+  {CAREER_TEMPLATE_IDS.has(template.id) && (
+    <p>
+      Pair this sheet with <a href="/what-to-bring-to-an-interview/">what to bring to an interview</a>, the
+      <a href="/interview-prep-checklist/">interview prep checklist</a>, and our
+      <a href="/interview-prep-template/">one-page interview prep template</a>.
+    </p>
+  )}
+  {template.id === 'one-on-one-meeting-template' && (
+    <p>
+      Stepping into a leadership role or interviewing for one? See our
+      <a href="/manager-interview-questions-to-ask/">manager interview questions</a> and
+      <a href="/what-to-bring-to-an-interview/">what to bring to an interview</a> checklist.
+    </p>
+  )}
   <Faq faqs={template.faqs} />
   <p><a href="/templates/">See all meeting templates</a></p>
   {CAREER_TEMPLATE_IDS.has(template.id) && (
-    <ToolCta heading="Preparing for a real interview? Use the Prep Pack builder" />
+    <>
+      <RoleLinks
+        heading="Role-specific interview questions"
+        intro="Use this template alongside the interview question guide for your field:"
+      />
+      <ToolCta heading="Preparing for a real interview? Use the Prep Pack builder" />
+    </>
   )}
 </Base>

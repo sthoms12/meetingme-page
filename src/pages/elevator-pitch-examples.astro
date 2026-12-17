@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
+import RoleLinks from '../components/RoleLinks.astro';
 import ToolCta from '../components/ToolCta.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
@@ -17,20 +18,56 @@ const page = pageByPath('/elevator-pitch-examples/')!;
     the raw material is the same as a good
     <a href="/tell-me-about-yourself/">“tell me about yourself”</a> answer, compressed.
   </p>
-  <h2>The formula</h2>
-  {elevatorPitch.formula.map((s) => (
+
+  <section class="card">
+    <h2>Quick fill-in elevator pitch template</h2>
+    <p>{elevatorPitch.template}</p>
+  </section>
+
+  <h2>The four-part formula</h2>
+  {elevatorPitch.formula.map((s, i) => (
     <section>
-      <h3>{s.step}</h3>
+      <h3>{i + 1}. {s.step}</h3>
       <p>{s.detail}</p>
     </section>
   ))}
-  <h2>Examples</h2>
+
+  <h2>14 elevator pitch examples to adapt</h2>
+  <p>Each example runs about 25 to 35 seconds spoken aloud. Borrow the shape and swap in your own facts — never recite a script word for word.</p>
   {elevatorPitch.examples.map((e) => (
     <div class="card">
       <h3>{e.context}</h3>
       <p>{e.text}</p>
     </div>
   ))}
+
+  <h2>How to adjust the length: 15, 30, and 60 seconds</h2>
+  <p>The same core pitch can expand or shrink depending on the room. Here is one example at three lengths:</p>
+  {elevatorPitch.lengths.map((l) => (
+    <article class="q">
+      <h3>{l.duration}</h3>
+      <p class="why">{l.when}</p>
+      <p class="example">{l.example}</p>
+    </article>
+  ))}
+
+  <h2>What weakens an elevator pitch</h2>
+  <ul>
+    {elevatorPitch.pitfalls.map((p) => <li>{p}</li>)}
+  </ul>
+
+  <p>
+    Keep going: <a href="/tell-me-about-yourself/">How to answer “Tell me about yourself”</a> ·
+    <a href="/where-do-you-see-yourself-in-5-years/">Where do you see yourself in 5 years?</a> ·
+    <a href="/what-to-bring-to-an-interview/">What to bring to an interview</a> ·
+    <a href="/interview-prep-template/">Interview prep template</a>
+  </p>
+
+  <RoleLinks
+    heading="Tailor your pitch to your role"
+    intro="Use the role-specific interview guides below to see what hiring managers in your field screen for:"
+  />
+
   <ToolCta heading="Turn your pitch into a full prep pack" />
   <Faq faqs={elevatorPitch.faqs} />
   <Disclaimer />
