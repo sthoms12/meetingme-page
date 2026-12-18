@@ -411,7 +411,7 @@ export const AFFILIATE_TOOLS: AffiliateTool[] = [
     ],
     tradeoff: 'Still benefits from a basic front-facing light source in dim rooms.',
     officialUrl: 'https://www.amazon.com/s?k=Logitech+Brio+500+webcam',
-    network: 'Amazon Associates (add ?tag=YOUR_TAG)',
+    network: 'Amazon Associates',
     ctaLabel: 'Check price on Amazon',
   },
   {
@@ -429,7 +429,7 @@ export const AFFILIATE_TOOLS: AffiliateTool[] = [
     ],
     tradeoff: 'Requires positioning 4–6 inches from your mouth for best sound.',
     officialUrl: 'https://www.amazon.com/s?k=Samson+Q2U+USB+dynamic+microphone',
-    network: 'Amazon Associates (add ?tag=YOUR_TAG)',
+    network: 'Amazon Associates',
     ctaLabel: 'Check price on Amazon',
   },
   {
@@ -447,7 +447,7 @@ export const AFFILIATE_TOOLS: AffiliateTool[] = [
     ],
     tradeoff: 'Position slightly above eye level and angled down for the most natural look.',
     officialUrl: 'https://www.amazon.com/s?k=Elgato+Key+Light+Neo',
-    network: 'Amazon Associates (add ?tag=YOUR_TAG)',
+    network: 'Amazon Associates',
     ctaLabel: 'Check price on Amazon',
   },
   {
@@ -465,10 +465,12 @@ export const AFFILIATE_TOOLS: AffiliateTool[] = [
     ],
     tradeoff: 'Pair with a basic external keyboard if you plan to type notes during meetings.',
     officialUrl: 'https://www.amazon.com/s?k=adjustable+aluminum+laptop+stand',
-    network: 'Amazon Associates (add ?tag=YOUR_TAG)',
+    network: 'Amazon Associates',
     ctaLabel: 'Check price on Amazon',
   },
 ];
+
+export const AMAZON_ASSOCIATES_TAG = 'tt-beforewemeet-20';
 
 export const AFFILIATE_BY_SLUG: Record<string, AffiliateTool> = Object.fromEntries(
   AFFILIATE_TOOLS.map((t) => [t.slug, t]),
@@ -485,7 +487,21 @@ export const goPathFor = (slug: string): string => `/go/${slug}`;
 export const resolveAffiliateDestination = (slug: string): string | null => {
   const tool = AFFILIATE_BY_SLUG[slug];
   if (!tool) return null;
-  return tool.affiliateUrl && tool.affiliateUrl.trim().length > 0
-    ? tool.affiliateUrl.trim()
-    : tool.officialUrl;
+  const raw =
+    tool.affiliateUrl && tool.affiliateUrl.trim().length > 0
+      ? tool.affiliateUrl.trim()
+      : tool.officialUrl;
+  try {
+    const parsed = new URL(raw);
+    if (
+      AMAZON_ASSOCIATES_TAG &&
+      (parsed.hostname === 'amazon.com' || parsed.hostname.endsWith('.amazon.com')) &&
+      !parsed.searchParams.has('tag')
+    ) {
+      parsed.searchParams.set('tag', AMAZON_ASSOCIATES_TAG);
+    }
+    return parsed.toString();
+  } catch {
+    return raw;
+  }
 };
