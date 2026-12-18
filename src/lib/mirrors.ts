@@ -61,9 +61,23 @@ const askList = (items: AskEntry[]) =>
 const faqList = (faqs: FaqEntry[]) =>
   `## Frequently asked questions\n\n${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}`;
 
+const recommendedToolsBlock = (heading: string, slugs: string[], morePath: string) => {
+  const tools = toolsBySlugs(slugs);
+  if (tools.length === 0) return '';
+  return `## ${heading}\n\n*Affiliate disclosure: Links below are affiliate links; B4WeMeet may earn a commission at no extra cost to you (${SITE_ORIGIN}/terms/#affiliate-disclosure).*\n\n${tools
+    .map((t) => `- **${t.name}** (${t.bestFor}) — ${t.summary} ${SITE_ORIGIN}${goPathFor(t.slug)}`)
+    .join('\n')}\n\nMore comparisons: ${SITE_ORIGIN}${morePath}`;
+};
+
 const header = (page: PageEntry) => `# ${page.title.replace(/ \| B4WeMeet$/, '')}\n\n${page.description}\n\nCanonical: ${SITE_ORIGIN}${page.path}\n`;
 
 function roleMirror(page: PageEntry, r: RoleDataset) {
+  const roleToolSlugs =
+    r.slug === 'software-engineer'
+      ? ['exponent', 'interviewing-io', 'yoodli']
+      : r.slug === 'manager' || r.slug === 'project-manager'
+        ? ['igotanoffer', 'yoodli', 'topresume']
+        : ['big-interview', 'yoodli', 'topresume'];
   return `${header(page)}
 ${r.intro.join('\n\n')}
 
@@ -74,6 +88,8 @@ ${qList(r.questions)}
 ## Questions to ask them
 
 ${askList(r.questionsToAsk)}
+
+${recommendedToolsBlock(`Practice tools for ${r.roleName.toLowerCase()} interviews`, roleToolSlugs, '/tools/best-mock-interview-and-coaching-platforms/')}
 
 ${faqList(r.faqs)}
 
@@ -105,6 +121,8 @@ ${g.templates.map((t) => `### ${t.name}\n\n${t.when}\n\nSubject: ${t.subject}\n\
 ## Mistakes that weaken the email
 
 ${g.mistakes.map((m) => `- ${m}`).join('\n')}
+
+${recommendedToolsBlock('Preparing for the next round — or an offer?', ['levels-fyi', 'igotanoffer'], '/salary-negotiation-guide/')}
 
 ${faqList(g.faqs)}
 `;
@@ -161,6 +179,8 @@ ${g.notToBring.map((n) => `- ${n}`).join('\n')}
 ## If your interview is on video
 
 ${g.virtual.map((v) => `- ${v}`).join('\n')}
+
+${recommendedToolsBlock('Top gear upgrades for virtual interviews', ['shure-mv7-mic', 'elgato-key-light', 'logitech-brio-100'], '/tools/virtual-interview-and-meeting-setup/')}
 
 ${faqList(g.faqs)}
 `;
@@ -263,6 +283,8 @@ ${elevatorPitch.formula.map((s) => `### ${s.step}\n\n${s.detail}`).join('\n\n')}
 ## Examples
 
 ${elevatorPitch.examples.map((e) => `### ${e.context}\n\n${e.text}`).join('\n\n')}
+
+${recommendedToolsBlock('Rehearse your pitch aloud & tighten your resume', ['yoodli', 'kickresume', 'topresume'], '/tools/best-mock-interview-and-coaching-platforms/')}
 
 ${faqList(elevatorPitch.faqs)}
 `;
@@ -368,6 +390,8 @@ ${salaryNegotiationGuide.scripts.map((s) => `### ${s.name}\n\n${s.when}\n\n> ${s
 
 ${salaryNegotiationGuide.mistakes.map((m) => `- ${m}`).join('\n')}
 
+${recommendedToolsBlock('Salary benchmarks & 1:1 negotiation coaching', ['levels-fyi', 'igotanoffer'], '/tools/best-mock-interview-and-coaching-platforms/')}
+
 ${faqList(salaryNegotiationGuide.faqs)}
 `;
     case '/tools/':
@@ -415,6 +439,19 @@ ${faqList(comparison.faqs)}
       }
       const template = TEMPLATE_CONTENT.find((t) => page.path === `/templates/${t.id}/`);
       if (template) {
+        const careerIds = new Set([
+          'interview-preparation-template',
+          '30-60-90-day-plan-template',
+          'salary-negotiation-script',
+          'panel-interview-prep-template',
+          'reference-check-prep-template',
+        ]);
+        const recBlock =
+          template.id === 'salary-negotiation-script'
+            ? recommendedToolsBlock('Benchmark your offer before you counter', ['levels-fyi', 'igotanoffer'], '/salary-negotiation-guide/')
+            : careerIds.has(template.id)
+              ? recommendedToolsBlock('Practice aloud before the real interview', ['yoodli', 'big-interview'], '/tools/best-mock-interview-and-coaching-platforms/')
+              : recommendedToolsBlock('Automate your meeting prep, scheduling & notes', ['fathom', 'notion', 'calendly'], '/tools/best-ai-meeting-assistants-and-notetakers/');
         return `${header(page)}
 ${template.summary}
 
@@ -425,6 +462,8 @@ ${template.body}
 ## How to use it
 
 ${template.howTo.map((s, i) => `${i + 1}. ${s}`).join('\n')}
+
+${recBlock}
 
 ${faqList(template.faqs)}
 `;
