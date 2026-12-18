@@ -45,22 +45,42 @@ describe('affiliate registry & /go/ redirects', () => {
   });
 });
 
+import { PAGES } from '../src/lib/pages';
+
 describe('comparison pages & FTC compliance', () => {
   test('every comparison page carries FTC disclosure, ItemList JSON-LD, and sponsored /go/ links', () => {
     for (const guide of COMPARISON_GUIDES) {
       const html = read(join(guide.pagePath, 'index.html'));
       expect(html).toContain('Reader-supported:');
+      expect(html).toContain('may earn a commission at no extra cost');
       expect(html).toContain('/terms/#affiliate-disclosure');
       expect(html).toContain('"@type":"ItemList"');
       for (const slug of guide.toolSlugs) {
         expect(html).toContain(`href="/go/${slug}"`);
       }
+    }
+  });
+
+  test('every page across the entire site with /go/ links has rel=sponsored and plain-English FTC disclosure', () => {
+    let pagesWithAffiliateLinks = 0;
+    for (const page of PAGES) {
+      const file = page.path === '/' ? 'index.html' : join(page.path, 'index.html');
+      const html = read(file);
       const goLinks = [...html.matchAll(/<a[^>]+href="\/go\/[^"]+"[^>]*>/g)].map((m) => m[0]);
-      expect(goLinks.length).toBeGreaterThanOrEqual(guide.toolSlugs.length);
+      if (goLinks.length === 0) continue;
+      pagesWithAffiliateLinks++;
       for (const link of goLinks) {
         expect(link).toContain('rel="sponsored noopener noreferrer"');
       }
+      expect(html).toContain('may earn a commission at no extra cost');
+      expect(html).toContain('/terms/#affiliate-disclosure');
     }
+    expect(pagesWithAffiliateLinks).toBeGreaterThanOrEqual(25);
+  });
+
+  test('robots.txt disallows /go/ affiliate redirect paths', () => {
+    const robots = read('robots.txt');
+    expect(robots).toContain('Disallow: /go/');
   });
 
   test('terms page carries #affiliate-disclosure section', () => {

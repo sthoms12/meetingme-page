@@ -195,7 +195,7 @@ export const PAGES: PageEntry[] = [
   },
   {
     path: '/salary-negotiation-guide/',
-    title: 'Salary Negotiation Guide & Scripts: How to Counter an Offer | B4WeMeet',
+    title: 'Salary Negotiation Guide & Scripts | B4WeMeet',
     description:
       'Evergreen salary negotiation guide: when to negotiate, how to anchor on market benchmarks, word-for-word counter-offer scripts, and when a negotiation coach pays off.',
   },
@@ -207,31 +207,31 @@ export const PAGES: PageEntry[] = [
   },
   {
     path: '/tools/best-resume-builders-and-review-services/',
-    title: 'Best Resume Builders & Resume Review Services Compared | B4WeMeet',
+    title: 'Best Resume Builders & Review Services | B4WeMeet',
     description:
       'Compare TopResume, Kickresume, Teal, Jobscan, and Enhancv — human resume writing services vs. ATS scanners and DIY builders, with honest trade-offs.',
   },
   {
     path: '/tools/best-mock-interview-and-coaching-platforms/',
-    title: 'Best Mock Interview Sites & Interview Coaching Services | B4WeMeet',
+    title: 'Best Mock Interview & Coaching Sites | B4WeMeet',
     description:
       'Compare AI mock interview practice (Yoodli, Big Interview) and 1:1 human coaching (Exponent, interviewing.io, IGotAnOffer) to prepare aloud before your interview.',
   },
   {
     path: '/tools/best-ai-meeting-assistants-and-notetakers/',
-    title: 'Best AI Meeting Assistants & Note Takers Compared | B4WeMeet',
+    title: 'Best AI Meeting Assistants & Note Takers | B4WeMeet',
     description:
       'Compare Fathom, Fireflies.ai, Otter.ai, and Notion AI for automatic meeting summaries, searchable call archives, and pre-meeting agendas.',
   },
   {
     path: '/tools/best-meeting-scheduling-apps/',
-    title: 'Best Meeting Scheduling Apps & Calendly Alternatives | B4WeMeet',
+    title: 'Best Meeting Scheduling Apps Compared | B4WeMeet',
     description:
       'Compare Calendly, SavvyCal, Cal.com, and Reclaim.ai on free tiers, pre-meeting intake questions, polite booking UX, and automatic prep buffers.',
   },
   {
     path: '/tools/virtual-interview-and-meeting-setup/',
-    title: 'Virtual Interview & Remote Meeting Setup: Best Gear & Checklist | B4WeMeet',
+    title: 'Virtual Interview Setup: Best Gear & Checklist | B4WeMeet',
     description:
       'The highest-impact microphone, lighting, webcam, and laptop-stand upgrades for Zoom, Teams, and Google Meet interviews — plus a free 5-minute setup checklist.',
   },

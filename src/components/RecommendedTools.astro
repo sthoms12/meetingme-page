@@ -21,11 +21,13 @@ const tools = toolsBySlugs(slugs);
 ---
 {tools.length > 0 && (
   <section class="rec-tools noprint" aria-label={heading}>
-    <div class="rec-tools-head">
-      <h2>{heading}</h2>
-      <span class="rec-disclosure">Affiliate links — <a href="/terms/#affiliate-disclosure">disclosure</a></span>
-    </div>
+    <h2>{heading}</h2>
     <p class="rec-intro">{intro}</p>
+    <p class="disclosure compact">
+      <strong>Affiliate disclosure:</strong> Links below are affiliate links. If you sign up or buy through them,
+      B4WeMeet may earn a commission at no extra cost to you (including as an Amazon Associate on gear picks).{' '}
+      <a href="/terms/#affiliate-disclosure">Read our full disclosure</a>.
+    </p>
     <div class="grid">
       {tools.map((tool) => (
         <div class="card rec-card">
