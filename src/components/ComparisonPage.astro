@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import AffiliateDisclosure from './AffiliateDisclosure.astro';
+import Faq from './Faq.astro';
+import ToolCta from './ToolCta.astro';
+import Disclaimer from './Disclaimer.astro';
+import { pageByPath } from '../lib/pages';
+import { articleJsonLd, faqJsonLd, itemListJsonLd } from '../lib/jsonld';
+import { goPathFor, toolsBySlugs } from '../data/affiliates';
+import type { ComparisonGuide } from '../data/comparisons';
+
+interface Props {
+  guide: ComparisonGuide;
+}
+
+const { guide } = Astro.props;
+const page = pageByPath(guide.pagePath)!;
+const tools = toolsBySlugs(guide.toolSlugs);
+const jsonLd = [
+  articleJsonLd(page),
+  itemListJsonLd(
+    guide.h1,
+    tools.map((t) => ({ name: t.name, description: t.bestFor })),
+  ),
+  faqJsonLd(guide.faqs),
+];
+---
+<Base title={page.title} description={page.description} path={page.path} jsonLd={jsonLd}>
+  <p class="eyebrow"><a href="/tools/">Recommended Tools</a></p>
+  <h1>{guide.h1}</h1>
+  {guide.intro.map((p) => <p class="lede">{p}</p>)}
+
+  <AffiliateDisclosure />
+
+  <h2>Quick comparison</h2>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Best for</th>
+          <th>Pricing model</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tools.map((tool) => (
+          <tr>
+            <td><strong><a href={`#${tool.slug}`}>{tool.name}</a></strong></td>
+            <td>{tool.bestFor}</td>
+            <td>{tool.pricing}</td>
+            <td>
+              <a
+                class="cta small"
+                href={goPathFor(tool.slug)}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                data-affiliate-slug={tool.slug}
+              >
+                {tool.ctaLabel}
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Detailed breakdown</h2>
+  {tools.map((tool, index) => (
+    <article class="card tool-review" id={tool.slug}>
+      <div class="tool-review-head">
+        <h3>{index + 1}. {tool.name}</h3>
+        <span class="badge">{tool.bestFor}</span>
+      </div>
+      <p>{tool.summary}</p>
+      <p class="rec-meta"><strong>Pricing:</strong> {tool.pricing}</p>
+      <ul>
+        {tool.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+      <p class="pitfalls"><strong>Trade-off to know:</strong> {tool.tradeoff}</p>
+      <p>
+        <a
+          class="cta small"
+          href={goPathFor(tool.slug)}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          data-affiliate-slug={tool.slug}
+        >
+          {tool.ctaLabel} &rarr;
+        </a>
+      </p>
+    </article>
+  ))}
+
+  <h2>How to choose (and when you don't need to pay)</h2>
+  {guide.buyingAdvice.map((section) => (
+    <section>
+      <h3>{section.heading}</h3>
+      {section.body.map((p) => <p>{p}</p>)}
+    </section>
+  ))}
+
+  {guide.related.length > 0 && (
+    <p>
+      Keep preparing: {guide.related.map((r, i) => (
+        <span>{i > 0 ? ' · ' : ''}<a href={r.href}>{r.label}</a></span>
+      ))}
+    </p>
+  )}
+
+  <ToolCta heading={guide.toolCtaHeading} />
+  <Faq faqs={guide.faqs} />
+  <Disclaimer />
+</Base>

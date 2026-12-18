@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import ToolCta from '../components/ToolCta.astro';
+import RecommendedTools from '../components/RecommendedTools.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
 import { articleJsonLd, faqJsonLd } from '../lib/jsonld';
@@ -31,6 +32,13 @@ const page = pageByPath('/elevator-pitch-examples/')!;
       <p>{e.text}</p>
     </div>
   ))}
+  <RecommendedTools
+    heading="Rehearse your pitch aloud & tighten your resume"
+    intro="Timing a 30-second pitch aloud catches filler words fast — and keeping your resume summary aligned reinforces the exact same story."
+    slugs={['yoodli', 'kickresume', 'topresume']}
+    moreHref="/tools/best-mock-interview-and-coaching-platforms/"
+    moreLabel="Compare mock interview & speech coaching tools"
+  />
   <ToolCta heading="Turn your pitch into a full prep pack" />
   <Faq faqs={elevatorPitch.faqs} />
   <Disclaimer />

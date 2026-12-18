@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import AffiliateDisclosure from '../components/AffiliateDisclosure.astro';
+import RecommendedTools from '../components/RecommendedTools.astro';
+import Faq from '../components/Faq.astro';
+import ToolCta from '../components/ToolCta.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { pageByPath } from '../lib/pages';
+import { articleJsonLd, faqJsonLd } from '../lib/jsonld';
+import { salaryNegotiationGuide } from '../data/salary-negotiation';
+
+const page = pageByPath('/salary-negotiation-guide/')!;
+const g = salaryNegotiationGuide;
+---
+<Base title={page.title} description={page.description} path={page.path} jsonLd={[articleJsonLd(page), faqJsonLd(g.faqs)]}>
+  <h1>{g.h1}</h1>
+  {g.intro.map((p) => <p class="lede">{p}</p>)}
+
+  <AffiliateDisclosure compact />
+
+  {g.sections.map((s) => (
+    <section>
+      <h2>{s.heading}</h2>
+      {s.body.map((p) => <p>{p}</p>)}
+    </section>
+  ))}
+
+  <h2>Word-for-word negotiation scripts</h2>
+  <p>
+    Adapt the bracketed details to your offer, then practice saying them aloud once so your tone stays calm and
+    collaborative. You can also copy the full printable prep sheet on our{' '}
+    <a href="/templates/salary-negotiation-script/">Salary Negotiation Script Template</a> page.
+  </p>
+  {g.scripts.map((s) => (
+    <div class="card">
+      <h3>{s.name}</h3>
+      <p class="why">{s.when}</p>
+      <pre class="template-body">{s.script}</pre>
+    </div>
+  ))}
+
+  <h2>Common mistakes that weaken a counter-offer</h2>
+  <ul>
+    {g.mistakes.map((m) => <li>{m}</li>)}
+  </ul>
+
+  <RecommendedTools
+    heading="Salary benchmarks & 1:1 negotiation coaching"
+    intro="For senior, management, or equity-heavy offers, verified compensation data and a single coaching call often pay for themselves many times over."
+    slugs={['levels-fyi', 'igotanoffer']}
+    moreHref="/tools/best-mock-interview-and-coaching-platforms/"
+    moreLabel="Compare interview & career coaching services"
+  />
+
+  <p>
+    Keep preparing: <a href="/templates/salary-negotiation-script/">Salary negotiation script template</a> ·{' '}
+    <a href="/how-to-follow-up-after-an-interview/">Following up after an interview</a> ·{' '}
+    <a href="/second-interview-questions/">Second interview questions</a>
+  </p>
+
+  <ToolCta heading="Still interviewing? Build your prep pack free" />
+  <Faq faqs={g.faqs} />
+  <Disclaimer />
+</Base>

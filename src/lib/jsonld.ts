@@ -73,6 +73,25 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
   return escapeJsonForScript(JSON.stringify(data));
 }
 
+export function itemListJsonLd(
+  name: string,
+  items: { name: string; description: string }[],
+) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      description: item.description,
+    })),
+  };
+  return escapeJsonForScript(JSON.stringify(data));
+}
+
 export function breadcrumbsForPath(path: string, title: string): string | null {
   if (path === '/') return null;
   const cleanTitle = title.replace(/ \| B4WeMeet$/, '');
@@ -89,9 +108,23 @@ export function breadcrumbsForPath(path: string, title: string): string | null {
       { name: cleanTitle, path },
     ]);
   }
+  if (path === '/tools/') {
+    return breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Recommended Tools', path: '/tools/' },
+    ]);
+  }
+  if (path.startsWith('/tools/')) {
+    return breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Recommended Tools', path: '/tools/' },
+      { name: cleanTitle, path },
+    ]);
+  }
   return breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: cleanTitle, path },
   ]);
 }
+
 

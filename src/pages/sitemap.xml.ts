@@ -3,7 +3,7 @@ import { PAGES, SITE_ORIGIN } from '../lib/pages';
 // Static sitemap generated from the canonical page registry (src/lib/pages.ts).
 export const prerender = true;
 
-const LASTMOD = '2026-11-22';
+const LASTMOD = '2026-12-17';
 
 export function GET() {
   const urls = PAGES.map(

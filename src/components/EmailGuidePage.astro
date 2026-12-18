@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from './Faq.astro';
 import ToolCta from './ToolCta.astro';
+import RecommendedTools from './RecommendedTools.astro';
 import Disclaimer from './Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
 import { articleJsonLd, faqJsonLd } from '../lib/jsonld';
@@ -37,6 +38,14 @@ const page = pageByPath(path)!;
   <ul>
     {dataset.mistakes.map((m) => <li>{m}</li>)}
   </ul>
+
+  <RecommendedTools
+    heading="Preparing for the next round — or an offer?"
+    intro="While you wait to hear back, benchmark the compensation range or sharpen your delivery for the final round."
+    slugs={['levels-fyi', 'igotanoffer']}
+    moreHref="/salary-negotiation-guide/"
+    moreLabel="Read the salary negotiation guide"
+  />
 
   {related.length > 0 && (
     <p>

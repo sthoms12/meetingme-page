@@ -14,6 +14,7 @@
 //  5. Security headers on every response except the analytics proxy.
 
 import { MARKDOWN_PAGE_PATHS, mirrorPathFor } from './markdown';
+import { resolveAffiliateDestination } from '../src/data/affiliates';
 
 interface Env {
   ASSETS: Fetcher;
@@ -182,6 +183,26 @@ export default {
       return proxyAnalytics(request, env, url);
     }
 
+    // 0. Outbound affiliate redirects: /go/<slug> -> 302 to configured partner URL.
+    if (pathname.startsWith('/go/')) {
+      const slug = pathname.slice('/go/'.length).replace(/\/+$/, '');
+      const destination = slug && !slug.includes('/') ? resolveAffiliateDestination(slug) : null;
+      if (destination) {
+        return withHeaders(
+          new Response(null, {
+            status: 302,
+            headers: {
+              Location: destination,
+              'Cache-Control': 'no-store',
+              'X-Robots-Tag': 'noindex, nofollow',
+            },
+          }),
+          request,
+        );
+      }
+      return notFound(request);
+    }
+
     // 1. Retired API surface and app routes from the profile era.
     if (pathname === '/api' || pathname.startsWith('/api/')) {
       return gone(request);
@@ -240,7 +261,13 @@ export default {
 
     // 4. Unknown paths: retired profile-style routes are 410, the rest 404.
     const parts = pathname.split('/').filter(Boolean);
-    if (!isAssetPath(pathname) && parts.length >= 1 && parts.length <= 2 && !pathname.startsWith('/templates/')) {
+    if (
+      !isAssetPath(pathname) &&
+      parts.length >= 1 &&
+      parts.length <= 2 &&
+      !pathname.startsWith('/templates/') &&
+      !pathname.startsWith('/tools/')
+    ) {
       return gone(request);
     }
     return notFound(request);

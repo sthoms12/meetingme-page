@@ -94,8 +94,42 @@ pre.template-body {
   white-space: pre-wrap; background: var(--card); border: 1px solid var(--line);
   border-radius: 12px; padding: 1.1rem 1.25rem; font-size: 0.92rem; overflow-x: auto;
 }
+.eyebrow {
+  font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
+  font-weight: 700; color: var(--primary); margin: 1.2rem 0 0;
+}
+.eyebrow a { text-decoration: none; }
+.disclosure {
+  background: var(--soft); border-left: 3px solid var(--primary); border-radius: 0 10px 10px 0;
+  padding: 0.7rem 1rem; margin: 1.25rem 0; font-size: 0.9rem; color: var(--muted);
+}
+.disclosure p { margin: 0; }
+.disclosure.compact { padding: 0.5rem 0.85rem; font-size: 0.86rem; }
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.compare-table th, .compare-table td { text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.compare-table thead th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.compare-table tbody tr:last-child td { border-bottom: 0; }
+.tool-review { padding: 1.2rem 1.35rem; }
+.tool-review-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.tool-review-head h3 { margin: 0; }
+.badge {
+  display: inline-block; background: var(--soft); color: var(--primary);
+  font-size: 0.8rem; font-weight: 650; padding: 0.2rem 0.6rem; border-radius: 999px;
+}
+.rec-tools { margin: 2.2rem 0; }
+.rec-tools-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.rec-tools-head h2 { margin-bottom: 0.25rem; }
+.rec-disclosure { font-size: 0.82rem; color: var(--muted); }
+.rec-intro { color: var(--muted); margin-top: 0.2rem; }
+.rec-card { display: flex; flex-direction: column; }
+.rec-best { font-weight: 650; color: var(--fg) !important; margin: 0.2rem 0 0.4rem; }
+.rec-meta { font-size: 0.86rem; color: var(--muted); margin: 0.4rem 0; }
+.rec-action { margin-top: auto; padding-top: 0.4rem; margin-bottom: 0; }
+.rec-more { font-size: 0.94rem; margin-top: 0.6rem; }
 @media print {
-  header.site, footer.site, .toolcta, .noprint { display: none !important; }
+  header.site, footer.site, .toolcta, .noprint, .disclosure, .rec-tools { display: none !important; }
   body { background: #fff; color: #000; }
   .card, pre.template-body { border-color: #ccc; }
 }
+

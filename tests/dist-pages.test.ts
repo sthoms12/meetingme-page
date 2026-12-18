@@ -136,6 +136,9 @@ describe('BreadcrumbList JSON-LD', () => {
       if (page.path.startsWith('/templates/') && page.path !== '/templates/') {
         expect(items.length).toBe(3);
         expect(items[1].item).toBe('https://b4wemeet.app/templates/');
+      } else if (page.path.startsWith('/tools/') && page.path !== '/tools/') {
+        expect(items.length).toBe(3);
+        expect(items[1].item).toBe('https://b4wemeet.app/tools/');
       } else {
         expect(items.length).toBe(2);
       }

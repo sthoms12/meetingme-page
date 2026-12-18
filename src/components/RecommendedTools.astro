@@ -1,0 +1,58 @@
+---
+import { goPathFor, toolsBySlugs } from '../data/affiliates';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  slugs: string[];
+  moreHref?: string;
+  moreLabel?: string;
+}
+
+const {
+  heading = 'Helpful tools for this step',
+  intro = 'Optional partner tools that complement your free B4WeMeet prep pack.',
+  slugs,
+  moreHref = '/tools/',
+  moreLabel = 'Compare all recommended tools',
+} = Astro.props;
+
+const tools = toolsBySlugs(slugs);
+---
+{tools.length > 0 && (
+  <section class="rec-tools noprint" aria-label={heading}>
+    <h2>{heading}</h2>
+    <p class="rec-intro">{intro}</p>
+    <p class="disclosure compact">
+      <strong>Affiliate disclosure:</strong> Links below are affiliate links. If you sign up or buy through them,
+      B4WeMeet may earn a commission at no extra cost to you (including as an Amazon Associate on gear picks).{' '}
+      <a href="/terms/#affiliate-disclosure">Read our full disclosure</a>.
+    </p>
+    <div class="grid">
+      {tools.map((tool) => (
+        <div class="card rec-card">
+          <h3>{tool.name}</h3>
+          <p class="rec-best">{tool.bestFor}</p>
+          <p>{tool.summary}</p>
+          <p class="rec-meta">{tool.pricing}</p>
+          <p class="rec-action">
+            <a
+              class="cta secondary small"
+              href={goPathFor(tool.slug)}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              data-affiliate-slug={tool.slug}
+            >
+              {tool.ctaLabel} &rarr;
+            </a>
+          </p>
+        </div>
+      ))}
+    </div>
+    {moreHref && (
+      <p class="rec-more">
+        <a href={moreHref}>{moreLabel} &rarr;</a>
+      </p>
+    )}
+  </section>
+)}

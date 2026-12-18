@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from './Faq.astro';
 import ToolCta from './ToolCta.astro';
+import RecommendedTools from './RecommendedTools.astro';
 import Disclaimer from './Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
 import { articleJsonLd, faqJsonLd } from '../lib/jsonld';
@@ -38,6 +39,14 @@ const page = pageByPath(path)!;
   <ul>
     {dataset.virtual.map((v) => <li>{v}</li>)}
   </ul>
+
+  <RecommendedTools
+    heading="Top gear upgrades for virtual interviews"
+    intro="Interviewing on Zoom, Teams, or Google Meet? Fixing audio, lighting, and eye-level framing makes the biggest difference."
+    slugs={['shure-mv7-mic', 'elgato-key-light', 'logitech-brio-100']}
+    moreHref="/tools/virtual-interview-and-meeting-setup/"
+    moreLabel="Read the full virtual interview setup guide"
+  />
 
   {related.length > 0 && (
     <p>

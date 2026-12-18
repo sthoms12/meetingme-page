@@ -1,0 +1,14 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+<aside class={`disclosure${compact ? ' compact' : ''}`} aria-label="Affiliate disclosure">
+  <p>
+    <strong>Reader-supported:</strong> B4WeMeet is free and private. Some links on this page are affiliate links — if
+    you sign up or buy through them, we may earn a commission at no extra cost to you (as an Amazon Associate, we earn
+    from qualifying purchases). We only list tools we believe genuinely help you prepare before an interview or
+    meeting. See our <a href="/terms/#affiliate-disclosure">full disclosure</a>.
+  </p>
+</aside>
