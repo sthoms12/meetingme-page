@@ -28,6 +28,9 @@ import { softwareEngineer } from '../data/role-software-engineer';
 import { teacher } from '../data/role-teacher';
 import { teacherQuestions } from '../data/role-teacher-questions';
 import { whatToBring } from '../data/what-to-bring';
+import { goPathFor, toolsBySlugs } from '../data/affiliates';
+import { COMPARISON_GUIDES, comparisonByPath } from '../data/comparisons';
+import { salaryNegotiationGuide } from '../data/salary-negotiation';
 import type {
   AskEntry,
   BringGuide,
@@ -317,9 +320,13 @@ ${faqList(PRIVACY_FAQS)}
 `;
     case '/terms/':
       return `${header(page)}
-Effective / last updated: November 23, 2026
+Effective / last updated: December 17, 2026
 
-B4WeMeet is operated as a free, independent, non-commercial project provided "as is" and "as available", with no commercial support, SLA, ads, or sponsorships.
+B4WeMeet is operated as a free, independent, reader-supported project provided "as is" and "as available", with no commercial support or SLA.
+
+## Affiliate links and editorial independence
+
+B4WeMeet is free to use and supported in part by affiliate links (routed via /go/… and marked rel="sponsored"). If you sign up or purchase through an affiliate link, B4WeMeet may earn a commission at no additional cost to you. As an Amazon Associate, B4WeMeet may earn from qualifying purchases.
 
 ## General interview guidance only
 
@@ -335,7 +342,7 @@ Optional handoff actions copy your pack to your clipboard and open third-party A
 
 ## Independence and trademarks
 
-B4WeMeet is an independent project and is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, or any named employers or organizations. All third-party product names and trademarks belong to their respective owners.
+B4WeMeet is an independent project and is not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, or any named employers or organizations (beyond disclosed affiliate referral programs). All third-party product names and trademarks belong to their respective owners.
 
 ## Permitted and prohibited use
 
@@ -347,11 +354,65 @@ B4WeMeet is provided "as is" and "as available" without warranties of any kind, 
 
 See also our Security and Privacy page: ${SITE_ORIGIN}/privacy/
 `;
+    case '/salary-negotiation-guide/':
+      return `${header(page)}
+${salaryNegotiationGuide.intro.join('\n\n')}
+
+${salaryNegotiationGuide.sections.map((s) => `## ${s.heading}\n\n${s.body.join('\n\n')}`).join('\n\n')}
+
+## Word-for-word negotiation scripts
+
+${salaryNegotiationGuide.scripts.map((s) => `### ${s.name}\n\n${s.when}\n\n> ${s.script}`).join('\n\n')}
+
+## Common mistakes
+
+${salaryNegotiationGuide.mistakes.map((m) => `- ${m}`).join('\n')}
+
+${faqList(salaryNegotiationGuide.faqs)}
+`;
+    case '/tools/':
+      return `${header(page)}
+Honest, evergreen comparisons of the tools that help before an interview or meeting. Some links are affiliate links (see ${SITE_ORIGIN}/terms/#affiliate-disclosure).
+
+## Buying guides
+
+${COMPARISON_GUIDES.map((g) => `### ${g.h1}\n\n${g.hubBlurb}\n\n${SITE_ORIGIN}${g.pagePath}`).join('\n\n')}
+
+### Salary Negotiation Guide & Coaching
+
+How to benchmark an offer, counter calmly with scripts, and decide when a negotiation coach pays off.
+
+${SITE_ORIGIN}/salary-negotiation-guide/
+`;
     case '/templates/':
       return `${header(page)}
 ${TEMPLATE_CONTENT.map((t) => `## ${t.h1}\n\n${t.hubBlurb}\n\n${SITE_ORIGIN}/templates/${t.id}/`).join('\n\n')}
 `;
     default: {
+      const comparison = comparisonByPath(page.path);
+      if (comparison) {
+        const tools = toolsBySlugs(comparison.toolSlugs);
+        return `${header(page)}
+*Disclosure: Reader-supported — some outbound links below are affiliate links (${SITE_ORIGIN}/terms/#affiliate-disclosure).*
+
+${comparison.intro.join('\n\n')}
+
+## Compared tools
+
+${tools
+  .map(
+    (t, i) =>
+      `### ${i + 1}. ${t.name} — ${t.bestFor}\n\n${t.summary}\n\n- **Pricing:** ${t.pricing}\n- **Trade-off:** ${t.tradeoff}\n- **Link:** ${SITE_ORIGIN}${goPathFor(t.slug)}`,
+  )
+  .join('\n\n')}
+
+## How to choose
+
+${comparison.buyingAdvice.map((s) => `### ${s.heading}\n\n${s.body.join('\n\n')}`).join('\n\n')}
+
+${faqList(comparison.faqs)}
+`;
+      }
       const template = TEMPLATE_CONTENT.find((t) => page.path === `/templates/${t.id}/`);
       if (template) {
         return `${header(page)}

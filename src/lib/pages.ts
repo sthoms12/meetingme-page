@@ -189,9 +189,51 @@ export const PAGES: PageEntry[] = [
   },
   {
     path: '/terms/',
-    title: 'Terms of Use | B4WeMeet',
+    title: 'Terms of Use & Affiliate Disclosure | B4WeMeet',
     description:
-      'Terms of Use for B4WeMeet: free, independent, non-commercial interview prep tool provided as is, local data and BYO-AI responsibility, and limitation of liability.',
+      'Terms of Use and affiliate disclosure for B4WeMeet: free, independent, reader-supported interview and meeting prep tool provided as is, local data responsibility, and limitation of liability.',
+  },
+  {
+    path: '/salary-negotiation-guide/',
+    title: 'Salary Negotiation Guide & Scripts: How to Counter an Offer | B4WeMeet',
+    description:
+      'Evergreen salary negotiation guide: when to negotiate, how to anchor on market benchmarks, word-for-word counter-offer scripts, and when a negotiation coach pays off.',
+  },
+  {
+    path: '/tools/',
+    title: 'Recommended Interview & Meeting Prep Tools | B4WeMeet',
+    description:
+      'Honest, evergreen comparisons of resume builders, mock interview coaches, virtual interview gear, meeting schedulers, and AI note takers.',
+  },
+  {
+    path: '/tools/best-resume-builders-and-review-services/',
+    title: 'Best Resume Builders & Resume Review Services Compared | B4WeMeet',
+    description:
+      'Compare TopResume, Kickresume, Teal, Jobscan, and Enhancv — human resume writing services vs. ATS scanners and DIY builders, with honest trade-offs.',
+  },
+  {
+    path: '/tools/best-mock-interview-and-coaching-platforms/',
+    title: 'Best Mock Interview Sites & Interview Coaching Services | B4WeMeet',
+    description:
+      'Compare AI mock interview practice (Yoodli, Big Interview) and 1:1 human coaching (Exponent, interviewing.io, IGotAnOffer) to prepare aloud before your interview.',
+  },
+  {
+    path: '/tools/best-ai-meeting-assistants-and-notetakers/',
+    title: 'Best AI Meeting Assistants & Note Takers Compared | B4WeMeet',
+    description:
+      'Compare Fathom, Fireflies.ai, Otter.ai, and Notion AI for automatic meeting summaries, searchable call archives, and pre-meeting agendas.',
+  },
+  {
+    path: '/tools/best-meeting-scheduling-apps/',
+    title: 'Best Meeting Scheduling Apps & Calendly Alternatives | B4WeMeet',
+    description:
+      'Compare Calendly, SavvyCal, Cal.com, and Reclaim.ai on free tiers, pre-meeting intake questions, polite booking UX, and automatic prep buffers.',
+  },
+  {
+    path: '/tools/virtual-interview-and-meeting-setup/',
+    title: 'Virtual Interview & Remote Meeting Setup: Best Gear & Checklist | B4WeMeet',
+    description:
+      'The highest-impact microphone, lighting, webcam, and laptop-stand upgrades for Zoom, Teams, and Google Meet interviews — plus a free 5-minute setup checklist.',
   },
   {
     path: '/templates/',

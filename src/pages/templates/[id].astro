@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import ToolCta from '../../components/ToolCta.astro';
+import RecommendedTools from '../../components/RecommendedTools.astro';
 import { TEMPLATE_CONTENT, type TemplateContent } from '../../lib/template-content';
 import { articleJsonLd, faqJsonLd } from '../../lib/jsonld';
 
@@ -19,6 +20,32 @@ const CAREER_TEMPLATE_IDS = new Set([
   'panel-interview-prep-template',
   'reference-check-prep-template',
 ]);
+
+const isSalary = template.id === 'salary-negotiation-script';
+const isCareer = CAREER_TEMPLATE_IDS.has(template.id);
+const recProps = isSalary
+  ? {
+      heading: 'Benchmark your offer before you counter',
+      intro: 'Pair this script with verified market data or a 1:1 negotiation coach for senior or equity-heavy offers.',
+      slugs: ['levels-fyi', 'igotanoffer'],
+      moreHref: '/salary-negotiation-guide/',
+      moreLabel: 'Read the full salary negotiation guide',
+    }
+  : isCareer
+    ? {
+        heading: 'Practice aloud before the real interview',
+        intro: 'Once you fill in this template, rehearse your delivery or run a realistic mock session.',
+        slugs: ['yoodli', 'big-interview'],
+        moreHref: '/tools/best-mock-interview-and-coaching-platforms/',
+        moreLabel: 'Compare mock interview & coaching platforms',
+      }
+    : {
+        heading: 'Automate your meeting prep, scheduling & notes',
+        intro: 'Running this meeting regularly? These tools collect pre-meeting context and capture action items automatically.',
+        slugs: ['fathom', 'notion', 'calendly'],
+        moreHref: '/tools/best-ai-meeting-assistants-and-notetakers/',
+        moreLabel: 'Compare AI meeting assistants & schedulers',
+      };
 ---
 <Base
   title={template.title}
@@ -60,9 +87,10 @@ const CAREER_TEMPLATE_IDS = new Set([
     {template.howTo.map((step) => <li>{step}</li>)}
   </ol>
   <p>{template.ctaText}</p>
+  <RecommendedTools {...recProps} />
   <Faq faqs={template.faqs} />
   <p><a href="/templates/">See all meeting templates</a></p>
-  {CAREER_TEMPLATE_IDS.has(template.id) && (
+  {isCareer && (
     <ToolCta heading="Preparing for a real interview? Use the Prep Pack builder" />
   )}
 </Base>

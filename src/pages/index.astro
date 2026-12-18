@@ -31,6 +31,15 @@ const after = [
   { href: '/interview-thank-you-email/', title: 'Interview thank-you email', blurb: 'When to send it, subject lines that get opened, and copy-ready templates for panels and hiring managers.' },
   { href: '/how-to-follow-up-after-an-interview/', title: 'Following up after an interview', blurb: 'A sane follow-up cadence, templates for every stage of silence, and the graceful close-the-loop note.' },
   { href: '/second-interview-questions/', title: 'Second interview questions', blurb: 'Round two goes deeper: panels, scenarios, first-90-days plans and consistency checks.' },
+  { href: '/salary-negotiation-guide/', title: 'Salary negotiation guide', blurb: 'How to benchmark an offer, counter calmly with word-for-word scripts, and negotiate total compensation.' },
+];
+
+const toolGuides = [
+  { href: '/tools/best-resume-builders-and-review-services/', title: 'Resume builders & review services', blurb: 'Compare professional resume rewrites, ATS scanners, and fast DIY resume builders.' },
+  { href: '/tools/best-mock-interview-and-coaching-platforms/', title: 'Mock interview & coaching sites', blurb: 'AI speech coaches and 1:1 human mock interviewers compared honestly.' },
+  { href: '/tools/virtual-interview-and-meeting-setup/', title: 'Virtual interview setup & gear', blurb: 'Highest-impact mic, lighting, webcam, and laptop-stand upgrades for Zoom and Teams.' },
+  { href: '/tools/best-ai-meeting-assistants-and-notetakers/', title: 'AI meeting assistants & note takers', blurb: 'Automatic call summaries, searchable transcripts, and shared meeting agendas.' },
+  { href: '/tools/best-meeting-scheduling-apps/', title: 'Meeting scheduling apps', blurb: 'Calendly alternatives with pre-meeting intake questions and prep buffers.' },
 ];
 
 const roles = [
@@ -107,6 +116,21 @@ const roles = [
         <h3><a href={r.href}>{r.title}</a></h3>
         <p>{r.blurb}</p>
         {r.extra && <p><a href={r.extra.href}>{r.extra.label}</a></p>}
+      </div>
+    ))}
+  </div>
+
+  <h2>Recommended tools &amp; gear</h2>
+  <p>
+    Independent, evergreen comparisons of the optional tools that help before you meet — from resume reviews and
+    mock interviews to meeting schedulers, AI note takers, and virtual-call gear.{' '}
+    <a href="/tools/">See all tool guides</a>.
+  </p>
+  <div class="grid">
+    {toolGuides.map((g) => (
+      <div class="card">
+        <h3><a href={g.href}>{g.title}</a></h3>
+        <p>{g.blurb}</p>
       </div>
     ))}
   </div>

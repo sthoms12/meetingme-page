@@ -1,0 +1,18 @@
+---
+import ComparisonPage from '../../components/ComparisonPage.astro';
+import { COMPARISON_GUIDES, type ComparisonGuide } from '../../data/comparisons';
+
+export function getStaticPaths() {
+  return COMPARISON_GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: ComparisonGuide;
+}
+
+const { guide } = Astro.props;
+---
+<ComparisonPage guide={guide} />

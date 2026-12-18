@@ -4,6 +4,7 @@ import Faq from './Faq.astro';
 import QuestionList from './QuestionList.astro';
 import AskList from './AskList.astro';
 import ToolCta from './ToolCta.astro';
+import RecommendedTools from './RecommendedTools.astro';
 import Disclaimer from './Disclaimer.astro';
 import { pageByPath } from '../lib/pages';
 import { articleJsonLd, faqJsonLd } from '../lib/jsonld';
@@ -12,6 +13,13 @@ import type { RoleDataset } from '../data/types';
 interface Props { dataset: RoleDataset }
 const { dataset } = Astro.props;
 const page = pageByPath(dataset.pagePath)!;
+
+const roleToolSlugs =
+  dataset.slug === 'software-engineer'
+    ? ['exponent', 'interviewing-io', 'yoodli']
+    : dataset.slug === 'manager' || dataset.slug === 'project-manager'
+      ? ['igotanoffer', 'yoodli', 'topresume']
+      : ['big-interview', 'yoodli', 'topresume'];
 ---
 <Base title={page.title} description={page.description} path={page.path} jsonLd={[articleJsonLd(page), faqJsonLd(dataset.faqs)]}>
   <h1>{dataset.h1}</h1>
@@ -36,6 +44,14 @@ const page = pageByPath(dataset.pagePath)!;
       <p><a href={dataset.companion.href}>Read the companion page</a></p>
     </div>
   )}
+
+  <RecommendedTools
+    heading={`Practice tools for ${dataset.roleName.toLowerCase()} interviews`}
+    intro="Want to rehearse these answers aloud or tighten your resume before the loop? These partner tools pair well with your free prep pack."
+    slugs={roleToolSlugs}
+    moreHref="/tools/best-mock-interview-and-coaching-platforms/"
+    moreLabel="Compare mock interview & coaching platforms"
+  />
 
   <Faq faqs={dataset.faqs} />
   <Disclaimer />

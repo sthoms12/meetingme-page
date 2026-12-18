@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import Faq from '../../components/Faq.astro';
+import ToolCta from '../../components/ToolCta.astro';
+import { pageByPath } from '../../lib/pages';
+import { articleJsonLd, faqJsonLd } from '../../lib/jsonld';
+import { COMPARISON_GUIDES } from '../../data/comparisons';
+import { AFFILIATE_TOOLS, goPathFor } from '../../data/affiliates';
+
+const page = pageByPath('/tools/')!;
+
+const quickPicks = [
+  { stage: 'Before you apply', slug: 'topresume', note: 'Free professional resume critique & rewrite options' },
+  { stage: 'Rehearsing aloud', slug: 'yoodli', note: 'Private AI feedback on pacing and filler words' },
+  { stage: 'High-stakes mocks', slug: 'igotanoffer', note: '1:1 human coaching by role and seniority' },
+  { stage: 'Virtual setup', slug: 'shure-mv7-mic', note: 'Clear, echo-free audio for remote interviews' },
+  { stage: 'Scheduling calls', slug: 'cal-com', note: 'Unlimited free booking links with intake questions' },
+  { stage: 'Meeting notes', slug: 'fathom', note: 'Unlimited free AI call summaries and action items' },
+].map((pick) => ({
+  ...pick,
+  tool: AFFILIATE_TOOLS.find((t) => t.slug === pick.slug)!,
+}));
+
+export const TOOLS_HUB_FAQS = [
+  {
+    q: 'Do I need paid tools to prepare for a job interview?',
+    a: 'No. Most candidates can prepare thoroughly using B4WeMeet’s free guides, question libraries, and on-device Prep Pack Builder. Paid tools are optional shortcuts when you want professional resume rewrites, live human mock interviews, or dedicated remote-meeting gear.',
+  },
+  {
+    q: 'How does B4WeMeet choose recommended tools?',
+    a: 'We focus on evergreen tools that directly help before, during, or right after an interview or important meeting — prioritizing generous free tiers, clear pricing, and honest trade-offs.',
+  },
+  {
+    q: 'Does clicking an affiliate link affect my privacy in the Prep Pack Builder?',
+    a: 'No. Your Prep Pack Builder data stays strictly in your browser’s local storage and is never shared with any partner or affiliate network.',
+  },
+];
+---
+<Base title={page.title} description={page.description} path={page.path} jsonLd={[articleJsonLd(page), faqJsonLd(TOOLS_HUB_FAQS)]}>
+  <h1>Recommended Interview &amp; Meeting Prep Tools</h1>
+  <p class="lede">
+    Honest, evergreen comparisons of the tools that actually help before you meet — from resume reviews and mock
+    interview coaching to virtual-call gear, meeting schedulers, and AI note takers.
+  </p>
+
+  <AffiliateDisclosure />
+
+  <h2>Explore by category</h2>
+  <div class="grid">
+    {COMPARISON_GUIDES.map((g) => (
+      <div class="card">
+        <h3><a href={g.pagePath}>{g.h1}</a></h3>
+        <p>{g.hubBlurb}</p>
+        <p><a href={g.pagePath}>Read comparison &rarr;</a></p>
+      </div>
+    ))}
+    <div class="card">
+      <h3><a href="/salary-negotiation-guide/">Salary Negotiation Guide &amp; Coaching</a></h3>
+      <p>How to benchmark an offer, counter calmly with scripts, and decide when a negotiation coach pays off.</p>
+      <p><a href="/salary-negotiation-guide/">Read the guide &rarr;</a></p>
+    </div>
+  </div>
+
+  <h2>Quick picks by stage</h2>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Top pick</th>
+          <th>Why it stands out</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        {quickPicks.map((p) => (
+          <tr>
+            <td><strong>{p.stage}</strong></td>
+            <td>{p.tool.name}</td>
+            <td>{p.note}</td>
+            <td>
+              <a
+                class="cta secondary small"
+                href={goPathFor(p.tool.slug)}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                data-affiliate-slug={p.tool.slug}
+              >
+                {p.tool.ctaLabel}
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <ToolCta heading="Start free with the on-device Prep Pack Builder" />
+  <Faq faqs={TOOLS_HUB_FAQS} />
+</Base>
