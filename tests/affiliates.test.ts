@@ -43,6 +43,17 @@ describe('affiliate registry & /go/ redirects', () => {
     expect((await get('/go/does-not-exist')).status).toBe(404);
     expect((await get('/go/nested/path')).status).toBe(404);
   });
+
+  test('Amazon /go/ redirects include the Amazon Associates tag', async () => {
+    const amazonTools = AFFILIATE_TOOLS.filter((t) => t.officialUrl.includes('amazon.com'));
+    expect(amazonTools.length).toBeGreaterThanOrEqual(4);
+    for (const tool of amazonTools) {
+      const res = await get(`/go/${tool.slug}`);
+      expect(res.status).toBe(302);
+      const loc = new URL(res.headers.get('Location')!);
+      expect(loc.searchParams.get('tag')).toBe('tt-beforewemeet-20');
+    }
+  });
 });
 
 import { PAGES } from '../src/lib/pages';
