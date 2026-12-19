@@ -9,9 +9,15 @@ export const nursing: RoleDataset = {
     heading: "Preparing for the questions they will ask you?",
     text: "This page covers what to ask the unit. The companion page covers the other direction: fifteen more nursing interview questions — refused medication, floated shifts, verbal orders, asking for help — including the questions new graduates actually get, with answer guidance for each.",
   },
-  title: "Nursing Interview Questions: What You Will Be Asked and What to Ask",
-  metaDescription: "Prepare for a nursing interview with the questions hiring managers actually ask about patient safety, prioritization, and difficult situations — plus smart questions to ask about ratios, orientation, and unit culture.",
-  h1: "Nursing interview questions",
+  topLink: {
+    prefix: "For the questions you will be asked (and how to answer them), see ",
+    label: "Nursing interview questions and answers",
+    href: "/nursing-interview-questions/",
+    suffix: ".",
+  },
+  title: "Questions to Ask in a Nursing Interview (Unit, Staffing, Orientation)",
+  metaDescription: "The questions to ask at the end of a nursing interview: nurse-to-patient ratios, orientation length, scheduling, charge support, and how the unit handles a busy shift.",
+  h1: "Questions to ask in a nursing interview",
   intro: [
     "A nursing interview screens for safe clinical judgment under pressure, not just textbook knowledge. Managers want to hear how you prioritize when everything feels urgent, how you speak up when something looks wrong, and how you treat patients and families on a hard day — because those habits predict whether a nurse is safe to put on the schedule.",
     "Most questions will be scenario-based: a deteriorating patient, a medication concern, a conflict with a physician, or a family member who is upset. Strong answers are specific, calm, and patient-centered — you name what you assessed first, what you did in order, who you looped in, and what you learned. The questions you ask at the end matter too: ratios, orientation, and support on the unit tell you whether the job is set up for you to succeed.",

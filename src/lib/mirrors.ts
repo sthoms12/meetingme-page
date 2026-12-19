@@ -78,8 +78,11 @@ function roleMirror(page: PageEntry, r: RoleDataset) {
       : r.slug === 'manager' || r.slug === 'project-manager'
         ? ['igotanoffer', 'yoodli', 'topresume']
         : ['big-interview', 'yoodli', 'topresume'];
+  const topLinkLine = r.topLink
+    ? `${r.topLink.prefix}[${r.topLink.label}](${SITE_ORIGIN}${r.topLink.href})${r.topLink.suffix ?? ''}\n\n`
+    : '';
   return `${header(page)}
-${r.intro.join('\n\n')}
+${topLinkLine}${r.intro.join('\n\n')}
 
 ## Questions you will be asked — and how to answer them
 
@@ -109,8 +112,16 @@ const ROLES: Record<string, RoleDataset> = {
 };
 
 function emailGuideMirror(page: PageEntry, g: EmailGuide) {
+  const reviewed = g.lastReviewedDisplay ? `Last reviewed: ${g.lastReviewedDisplay}\n\n` : '';
+  const quickAnswer = g.quickAnswer
+    ? `> **Quick answer:** ${g.quickAnswer.text}${
+        g.quickAnswer.sources.length > 0
+          ? ` Sources: ${g.quickAnswer.sources.map((s) => `${s.name}, [${s.title}](${s.url})`).join('; ')}.`
+          : ''
+      }\n\n`
+    : '';
   return `${header(page)}
-${g.intro.join('\n\n')}
+${reviewed}${quickAnswer}${g.intro.join('\n\n')}
 
 ${g.sections.map((s) => `## ${s.heading}\n\n${s.body.join('\n\n')}`).join('\n\n')}
 
@@ -308,6 +319,22 @@ ${INTERVIEW_PREP_TEMPLATE_BODY}
       return interviewTypeMirror(page, secondInterview);
     case '/what-to-bring-to-an-interview/':
       return bringMirror(page, whatToBring);
+    case '/about/':
+      return `${header(page)}
+B4WeMeet is a free interview-prep site. It publishes plain-English guides and question libraries, plus a prep-pack builder that runs entirely in your browser. There are no accounts, no ads and no uploads: what you prepare stays on your device.
+
+## How the guides are written
+
+Every guide starts from the questions candidates actually search for, then gives a direct answer, a worked example and the common mistakes. Where a guide states a norm (for example, sending a thank-you note within 24 hours), it links to the hiring or career-center source it comes from. Guides show the date they were last reviewed and are re-checked when hiring practice changes.
+
+## What B4WeMeet is not
+
+It is not a recruiter, a job board or a coaching service, and it does not sell your data. It has none to sell.
+
+## Privacy
+
+The builder stores prep packs in your browser (IndexedDB). Our servers never see them. Analytics are cookieless page counts (see ${SITE_ORIGIN}/privacy/).
+`;
     case '/privacy/':
       return `${header(page)}
 Effective / last updated: November 23, 2026

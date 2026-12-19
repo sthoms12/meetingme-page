@@ -13,8 +13,38 @@ interface Props { path: string; h1: string; dataset: EmailGuide; related?: Relat
 const { path, h1, dataset, related = [] } = Astro.props;
 const page = pageByPath(path)!;
 ---
-<Base title={page.title} description={page.description} path={page.path} jsonLd={[articleJsonLd(page), faqJsonLd(dataset.faqs)]}>
+<Base
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  jsonLd={[articleJsonLd({ ...page, dateModified: dataset.lastReviewed }), faqJsonLd(dataset.faqs)]}
+>
   <h1>{h1}</h1>
+  {dataset.lastReviewedDisplay && <p><small>Last reviewed: {dataset.lastReviewedDisplay}</small></p>}
+  {dataset.quickAnswer && (
+    <div class="card">
+      <p>
+        <strong>Quick answer:</strong> {dataset.quickAnswer.text}
+      </p>
+      {dataset.quickAnswer.sources.length > 0 && (
+        <p>
+          <small>
+            Sources:{' '}
+            {dataset.quickAnswer.sources.map((src, i) => (
+              <span>
+                {i > 0 ? '; ' : ''}
+                {src.name},{' '}
+                <a href={src.url} rel="noopener noreferrer">
+                  {src.title}
+                </a>
+              </span>
+            ))}
+            .
+          </small>
+        </p>
+      )}
+    </div>
+  )}
   {dataset.intro.map((p) => <p class="lede">{p}</p>)}
 
   {dataset.sections.map((s) => (

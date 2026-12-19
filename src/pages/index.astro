@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { pageByPath } from '../lib/pages';
-import { faqJsonLd, webSiteJsonLd } from '../lib/jsonld';
+import { faqJsonLd, organizationJsonLd, webSiteJsonLd } from '../lib/jsonld';
 import { LANDING_FAQS } from '../lib/copy';
 
 const page = pageByPath('/')!;
@@ -51,7 +51,7 @@ const roles = [
   { href: '/project-manager-interview-questions/', title: 'Project manager interviews', blurb: 'Scope, schedules, risk and difficult stakeholders — the questions you will be asked and what to ask them.' },
 ];
 ---
-<Base title={page.title} description={page.description} path="/" jsonLd={[webSiteJsonLd(), faqJsonLd(faqs)]}>
+<Base title={page.title} description={page.description} path="/" jsonLd={[organizationJsonLd(), webSiteJsonLd(), faqJsonLd(faqs)]}>
   <h1>Interview prep that never leaves your device.</h1>
   <p class="lede">
     Prepare for your next interview with free guides and question libraries — then build a prep pack with your

@@ -39,6 +39,8 @@ export interface RoleDataset {
   /** Optional cross-link to a companion page (e.g. a role's questions page
    *  pointing at its questions-to-ask page, and back). Rendered by RolePage. */
   companion?: { href: string; heading: string; text: string };
+  /** Optional intent-disambiguation link shown right under the H1. */
+  topLink?: { prefix: string; label: string; href: string; suffix?: string };
   /** Full page path with trailing slash, e.g. "/questions-to-ask-in-a-nursing-interview/". */
   pagePath: string;
   /** <title> for the page. */
@@ -72,7 +74,19 @@ export interface EmailTemplate {
   body: string[];
 }
 
+export interface CitedSource {
+  name: string;
+  title: string;
+  url: string;
+}
+
 export interface EmailGuide {
+  /** Optional ISO date (YYYY-MM-DD) used for Article dateModified JSON-LD. */
+  lastReviewed?: string;
+  /** Optional human-readable review date displayed under the H1. */
+  lastReviewedDisplay?: string;
+  /** Optional answer-first summary with primary-source citations shown under the H1. */
+  quickAnswer?: { text: string; sources: CitedSource[] };
   intro: string[];
   /** Timing, structure and judgment guidance, as prose sections. */
   sections: GuideSection[];

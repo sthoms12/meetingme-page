@@ -16,12 +16,63 @@ describe('built pages', () => {
     }
   });
 
-  test('sitemap lists exactly the registered pages', () => {
+  test('sitemap lists exactly the registered pages with trailing slashes', () => {
     const sitemap = read('sitemap.xml');
     for (const page of PAGES) {
       expect(sitemap).toContain(`<loc>https://b4wemeet.app${page.path}</loc>`);
     }
-    expect((sitemap.match(/<url>/g) || []).length).toBe(PAGES.length);
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(locs.length).toBe(PAGES.length);
+    for (const loc of locs) {
+      expect(loc.endsWith('/')).toBe(true);
+    }
+  });
+
+  test('IndexNow key file is shipped in dist', () => {
+    const key = 'd380055aab7c89626f773fcf2907eccc';
+    expect(existsSync(join(DIST, `${key}.txt`))).toBe(true);
+    expect(read(`${key}.txt`).trim()).toBe(key);
+  });
+
+  test('homepage carries Organization JSON-LD linked from WebSite publisher', () => {
+    const html = read('index.html');
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+      (m) => JSON.parse(m[1]) as Record<string, unknown>,
+    );
+    const org = blocks.find((b) => b['@type'] === 'Organization');
+    const site = blocks.find((b) => b['@type'] === 'WebSite');
+    expect(org).toBeDefined();
+    expect(org!['@id']).toBe('https://b4wemeet.app/#organization');
+    expect(org!.name).toBe('B4WeMeet');
+    expect(site).toBeDefined();
+    expect(site!.publisher).toEqual({ '@id': 'https://b4wemeet.app/#organization' });
+  });
+
+  test('about page ships with AboutPage JSON-LD and footer link', () => {
+    const html = read(join('about', 'index.html'));
+    expect(html).toContain('<h1>About B4WeMeet</h1>');
+    expect(html).toContain('"@type":"AboutPage"');
+    const home = read('index.html');
+    expect(home).toContain('href="/about/"');
+  });
+
+  test('follow-up guide has Quick answer with 3 citations and Article dateModified', () => {
+    const html = read(join('how-to-follow-up-after-an-interview', 'index.html'));
+    expect(html).toContain('<strong>Quick answer:</strong>');
+    expect(html).toContain('Last reviewed: December 18, 2026');
+    expect(html).toContain('https://www.indeed.com/career-advice/interviewing/how-long-to-wait-after-interview');
+    expect(html).toContain('https://www.glassdoor.com/blog/guide/interview-follow-up-email/');
+    expect(html).toContain('https://www.roberthalf.com/gb/en/insights/finding-a-job/how-to-follow-up-after-an-interview-email-templates-and-advice-to-increase-your-success');
+    expect(html).toContain('"dateModified":"2026-12-18"');
+  });
+
+  test('nursing pages are split by intent with bidirectional top links', () => {
+    const askHtml = read(join('questions-to-ask-in-a-nursing-interview', 'index.html'));
+    expect(askHtml).toContain('<title>Questions to Ask in a Nursing Interview (Unit, Staffing, Orientation) | B4WeMeet</title>');
+    expect(askHtml).toContain('<h1>Questions to ask in a nursing interview</h1>');
+    expect(askHtml).toContain('href="/nursing-interview-questions/"');
+    const qHtml = read(join('nursing-interview-questions', 'index.html'));
+    expect(qHtml).toContain('href="/questions-to-ask-in-a-nursing-interview/"');
   });
 
   test('robots.txt carries the Content-Signal and sitemap', () => {

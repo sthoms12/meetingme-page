@@ -34,6 +34,7 @@ export const MARKDOWN_PAGE_PATHS: string[] = [
   '/what-to-bring-to-an-interview/',
   '/interview-thank-you-email/',
   '/how-to-follow-up-after-an-interview/',
+  '/about/',
   '/privacy/',
   '/terms/',
   '/salary-negotiation-guide/',
