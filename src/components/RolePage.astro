@@ -23,6 +23,13 @@ const roleToolSlugs =
 ---
 <Base title={page.title} description={page.description} path={page.path} jsonLd={[articleJsonLd(page), faqJsonLd(dataset.faqs)]}>
   <h1>{dataset.h1}</h1>
+  {dataset.topLink && (
+    <p>
+      {dataset.topLink.prefix}
+      <a href={dataset.topLink.href}>{dataset.topLink.label}</a>
+      {dataset.topLink.suffix ?? ''}
+    </p>
+  )}
   {dataset.intro.map((p) => <p>{p}</p>)}
 
   <h2>Questions you will be asked — and how to answer them</h2>

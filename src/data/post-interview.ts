@@ -118,6 +118,28 @@ export const thankYouEmail: EmailGuide = {
 };
 
 export const followUpEmail: EmailGuide = {
+  lastReviewed: "2026-12-18",
+  lastReviewedDisplay: "December 18, 2026",
+  quickAnswer: {
+    text: "Send a thank-you email within 24 hours of the interview. If the interviewer gave you a decision date, wait until it has passed plus one or two business days, then send one short check-in. If no date was given, check in after 5 to 7 business days. If you still hear nothing, one more note about a week later is enough; after two follow-ups, keep applying elsewhere.",
+    sources: [
+      {
+        name: "Indeed",
+        title: "How Long To Wait After an Interview to Follow Up?",
+        url: "https://www.indeed.com/career-advice/interviewing/how-long-to-wait-after-interview",
+      },
+      {
+        name: "Glassdoor",
+        title: "Follow-up email after an interview: What to send and when",
+        url: "https://www.glassdoor.com/blog/guide/interview-follow-up-email/",
+      },
+      {
+        name: "Robert Half",
+        title: "How to follow up after an interview",
+        url: "https://www.roberthalf.com/gb/en/insights/finding-a-job/how-to-follow-up-after-an-interview-email-templates-and-advice-to-increase-your-success",
+      },
+    ],
+  },
   intro: [
     "The thank-you email covers the first 24 hours. This page is about everything after that: the week of refreshing your inbox, the timeline that came and went, the final round that ended in warm words and then silence. Following up in that stretch is not desperate and it is not a nuisance — hiring teams expect it, and recruiters quietly rely on it to know who is still interested. Done on a sane cadence, a follow-up keeps you present without costing you dignity. Done badly, it does the opposite, which is why the timing and the tone matter more than the words themselves.",
     "The goal of every follow-up is narrow: make it easy to reply. You are not trying to force a decision, extract information you are not owed, or make anyone feel guilty. You are putting a short, professional note at the top of an inbox so that replying takes the hiring manager thirty seconds. Below is the cadence to follow, what each note should contain, how to handle total silence, and four templates — from the first check-in after a missed timeline to the final note that closes the loop and, more often than people expect, is the one that finally gets an answer.",

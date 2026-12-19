@@ -87,9 +87,9 @@ export const PAGES: PageEntry[] = [
   },
   {
     path: '/questions-to-ask-in-a-nursing-interview/',
-    title: 'Nursing Interview Questions: What You Will Be Asked and What to Ask | B4WeMeet',
+    title: 'Questions to Ask in a Nursing Interview (Unit, Staffing, Orientation) | B4WeMeet',
     description:
-      'Nursing interview questions on patient safety, prioritization and difficult situations — with answer guidance — plus the questions to ask about the unit before you accept.',
+      'The questions to ask at the end of a nursing interview: nurse-to-patient ratios, orientation length, scheduling, charge support, and how the unit handles a busy shift.',
   },
   {
     path: '/questions-to-ask-in-a-teacher-interview/',
@@ -180,6 +180,12 @@ export const PAGES: PageEntry[] = [
     title: 'Interview Follow-Up Email Templates & Timing | B4WeMeet',
     description:
       'When and how to follow up after an interview without nagging: a sane cadence, copy-ready follow-up email templates, and what to do when you hear nothing back.',
+  },
+  {
+    path: '/about/',
+    title: 'About B4WeMeet: free, private interview prep | B4WeMeet',
+    description:
+      'Who publishes B4WeMeet, how the interview guides are written and checked, and why the prep-pack builder keeps everything on your device.',
   },
   {
     path: '/privacy/',

@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "bun test",
     "check": "bun run typecheck && bun run build && bun test",
-    "deploy": "bun run build && wrangler deploy"
+    "indexnow": "bun run scripts/ping-indexnow.mjs",
+    "deploy": "bun run build && wrangler deploy && bun run indexnow"
   },
   "dependencies": {
     "astro": "^7.2.8"

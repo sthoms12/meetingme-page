@@ -31,8 +31,13 @@ export function faqJsonLd(faqs: FaqEntry[]) {
   return escapeJsonForScript(JSON.stringify(data));
 }
 
-export function articleJsonLd(input: { path: string; title: string; description: string }) {
-  const data = {
+export function articleJsonLd(input: {
+  path: string;
+  title: string;
+  description: string;
+  dateModified?: string;
+}) {
+  const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: input.title.replace(/ \| B4WeMeet$/, ''),
@@ -40,6 +45,22 @@ export function articleJsonLd(input: { path: string; title: string; description:
     mainEntityOfPage: `${SITE_ORIGIN}${input.path}`,
     author: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_ORIGIN },
+  };
+  if (input.dateModified) {
+    data.dateModified = input.dateModified;
+  }
+  return escapeJsonForScript(JSON.stringify(data));
+}
+
+export function organizationJsonLd() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_ORIGIN}/#organization`,
+    name: SITE_NAME,
+    url: `${SITE_ORIGIN}/`,
+    logo: `${SITE_ORIGIN}/b4wemeet-icon.svg`,
+    description: 'Free, private interview prep: guides, question libraries and an in-browser prep-pack builder.',
   };
   return escapeJsonForScript(JSON.stringify(data));
 }
@@ -50,6 +71,24 @@ export function webSiteJsonLd() {
     '@type': 'WebSite',
     name: SITE_NAME,
     url: SITE_ORIGIN,
+    publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+  return escapeJsonForScript(JSON.stringify(data));
+}
+
+export function aboutPageJsonLd() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `About ${SITE_NAME}`,
+    url: `${SITE_ORIGIN}/about/`,
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_ORIGIN}/#organization`,
+      name: SITE_NAME,
+      url: `${SITE_ORIGIN}/`,
+      logo: `${SITE_ORIGIN}/b4wemeet-icon.svg`,
+    },
   };
   return escapeJsonForScript(JSON.stringify(data));
 }

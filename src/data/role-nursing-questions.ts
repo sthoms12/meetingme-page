@@ -12,6 +12,12 @@ export const nursingQuestions: RoleDataset = {
     heading: "Deciding what to ask them?",
     text: "The companion page covers the questions to ask before you accept — ratios, orientation length, scheduling, and unit culture — and how to read the answers, because the safest assignment is the one you chose with your eyes open.",
   },
+  topLink: {
+    prefix: "Ready for the end of the interview? See ",
+    label: "questions to ask in a nursing interview",
+    href: "/questions-to-ask-in-a-nursing-interview/",
+    suffix: ".",
+  },
   intro: [
     "This page is the candidate side of the nursing interview: the questions managers and peer panels ask you, and how to answer them so your clinical judgment shows. Several questions below are the ones new graduates actually get — asking for help, building competence in a first year, handling a float shift — because new-grad hiring is where these interviews carry the most weight for both sides.",
     "Expect a unit manager interview, often with a peer panel of staff nurses, and sometimes a tour or brief shadowing afterward. What convinces them is not memorized definitions but judgment stories with a clear sequence: what you assessed, what you did first, who you looped in, and what happened. A specific, calm story from clinicals beats a polished general claim every time.",

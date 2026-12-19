@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pageByPath } from '../../lib/pages';
+import { aboutPageJsonLd } from '../../lib/jsonld';
+
+const page = pageByPath('/about/')!;
+---
+<Base title={page.title} description={page.description} path={page.path} jsonLd={[aboutPageJsonLd()]}>
+  <h1>About B4WeMeet</h1>
+  <p class="lede">
+    B4WeMeet is a free interview-prep site. It publishes plain-English guides and question libraries, plus a
+    prep-pack builder that runs entirely in your browser. There are no accounts, no ads and no uploads: what you
+    prepare stays on your device.
+  </p>
+
+  <h2>How the guides are written</h2>
+  <p>
+    Every guide starts from the questions candidates actually search for, then gives a direct answer, a worked
+    example and the common mistakes. Where a guide states a norm (for example, sending a thank-you note within
+    24 hours), it links to the hiring or career-center source it comes from. Guides show the date they were last
+    reviewed and are re-checked when hiring practice changes.
+  </p>
+
+  <h2>What B4WeMeet is not</h2>
+  <p>
+    It is not a recruiter, a job board or a coaching service, and it does not sell your data. It has none to sell.
+  </p>
+
+  <h2>Privacy</h2>
+  <p>
+    The builder stores prep packs in your browser (IndexedDB). Our servers never see them. Analytics are
+    cookieless page counts (see the <a href="/privacy/">Privacy policy</a>).
+  </p>
+
+  <p>
+    Ready to prepare? Open the <a href="/interview-prep/">free Prep Pack builder</a> or start with{' '}
+    <a href="/how-to-prepare-for-an-interview/">how to prepare for an interview</a>.
+  </p>
+</Base>
